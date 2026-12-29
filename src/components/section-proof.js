@@ -4,9 +4,8 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Keyboard } from "swiper/modules";
+import { Keyboard } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/pagination";
 import { ContainerGrid } from "./container";
 
 // TODO(Fernando): substituir os depoimentos abaixo por depoimentos reais de
@@ -66,11 +65,10 @@ export function SectionProof() {
 
                 <div className="relative">
                     <Swiper
-                        modules={[Pagination, Keyboard]}
+                        modules={[Keyboard]}
                         loop={cases.length > 1}
                         speed={900}
                         keyboard={{ enabled: true, onlyInViewport: true }}
-                        pagination={{ clickable: true }}
                         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
                         onSwiper={(swiper) => {
                             swiperRef.current = swiper;
