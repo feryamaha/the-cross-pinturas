@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Keyboard } from "swiper/modules";
 import "swiper/css";
@@ -63,33 +64,34 @@ export function SectionProof() {
                     ou use as setas para ver os casos.
                 </p>
 
-                <Swiper
-                    modules={[Pagination, Keyboard]}
-                    loop={cases.length > 1}
-                    speed={900}
-                    keyboard={{ enabled: true, onlyInViewport: true }}
-                    pagination={{ clickable: true }}
-                    onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-                    onSwiper={(swiper) => {
-                        swiperRef.current = swiper;
-                        setActiveIndex(swiper.realIndex);
-                    }}
-                    className="rounded-card overflow-hidden border border-line"
-                    aria-label="Casos de trabalho antes e depois"
-                >
+                <div className="relative">
+                    <Swiper
+                        modules={[Pagination, Keyboard]}
+                        loop={cases.length > 1}
+                        speed={900}
+                        keyboard={{ enabled: true, onlyInViewport: true }}
+                        pagination={{ clickable: true }}
+                        onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+                        onSwiper={(swiper) => {
+                            swiperRef.current = swiper;
+                            setActiveIndex(swiper.realIndex);
+                        }}
+                        className="rounded-card overflow-hidden border border-line"
+                        aria-label="Casos de trabalho antes e depois"
+                    >
                     {cases.map((item) => (
                         <SwiperSlide key={item.title} className="relative">
                             <div className="relative">
-                                <div className="grid grid-cols-2 gap-2 @desktop:gap-4 p-2 @desktop:p-4 bg-black">
+                                <div className="grid grid-cols-1 @tablet:grid-cols-2 gap-2 @desktop:gap-4 p-2 @desktop:p-4 bg-black">
                                     <figure className="relative aspect-[4/3] @desktop:aspect-[16/9] overflow-hidden rounded-card">
                                         <Image
                                             src={item.before.src}
                                             alt={item.before.alt}
                                             fill
                                             className="object-cover"
-                                            sizes="(max-width: 1280px) 50vw, 600px"
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 600px"
                                         />
-                                        <span className="absolute top-3 left-3 text-[11px] font-medium uppercase tracking-[0.1em] bg-black/60 backdrop-blur-sm text-white py-1.5 px-3 rounded-pill">
+                                        <span className="absolute top-3 left-3 text-[11px] font-medium uppercase tracking-[0.1em] bg-black text-white py-1.5 px-3 rounded-pill">
                                             Antes
                                         </span>
                                     </figure>
@@ -99,9 +101,9 @@ export function SectionProof() {
                                             alt={item.after.alt}
                                             fill
                                             className="object-cover"
-                                            sizes="(max-width: 1280px) 50vw, 600px"
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 600px"
                                         />
-                                        <span className="absolute top-3 left-3 text-[11px] font-medium uppercase tracking-[0.1em] bg-primary py-1.5 px-3 rounded-pill text-white">
+                                        <span className="absolute top-3 left-3 text-[11px] font-medium uppercase tracking-[0.1em] bg-white text-ink border border-ink py-1.5 px-3 rounded-pill">
                                             Depois
                                         </span>
                                     </figure>
@@ -121,9 +123,31 @@ export function SectionProof() {
                             </figure>
                         </SwiperSlide>
                     ))}
-                </Swiper>
+                    </Swiper>
+
+                    <button
+                        type="button"
+                        aria-label="Caso anterior"
+                        onClick={() => swiperRef.current?.slidePrev()}
+                        className="absolute left-3 @desktop:left-6 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 @desktop:h-12 @desktop:w-12 items-center justify-center rounded-full border border-line bg-paper/95 text-ink shadow-sm transition-colors duration-200 hover:bg-ink hover:text-paper"
+                    >
+                        <ChevronLeft size={20} aria-hidden="true" />
+                    </button>
+                    <button
+                        type="button"
+                        aria-label="Próximo caso"
+                        onClick={() => swiperRef.current?.slideNext()}
+                        className="absolute right-3 @desktop:right-6 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 @desktop:h-12 @desktop:w-12 items-center justify-center rounded-full border border-line bg-paper/95 text-ink shadow-sm transition-colors duration-200 hover:bg-ink hover:text-paper"
+                    >
+                        <ChevronRight size={20} aria-hidden="true" />
+                    </button>
+                </div>
 
                 <div className="mt-6 flex items-center gap-3">
+                    <span className="text-xs font-medium uppercase tracking-[0.12em] text-ink2">
+                        Caso {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                        {String(cases.length).padStart(2, "0")}
+                    </span>
                     {cases.map((item, index) => (
                         <button
                             key={item.title}
