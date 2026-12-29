@@ -1,0 +1,16 @@
+# Local base project reference — NEVER commit
+NFTs-CodeBoost--main/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+
+# Env & secrets
+.env*
+*.local
+
+# System
+.DS_Store
+Thumbs.db
