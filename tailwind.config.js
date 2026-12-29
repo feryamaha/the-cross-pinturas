@@ -23,31 +23,20 @@ module.exports = {
             colors: {
                 'primary': '#D7263D',
                 'primary-dark': '#A81B30',
-                'gray-border-card': '#232833',
-                'gray-area-favorite': '#14171F',
+                'ink': '#14161B',
+                'ink-soft': '#1E2129',
+                'paper': '#F6F3EE',
+                'paper-dark': '#EAE6DE',
+                'gray-border-card': '#E2DDD2',
+                'gray-area-favorite': '#17191F',
                 'gray-hover-btn-slide': '#1B1F2A',
             },
             maxWidth: {
-                grid: '77.5rem',
-                'card-item': '20rem',
-                'card-step': '37rem',
-                'logo-size-mb': '10rem',
-                'nav-header': '48.3rem',
+                grid: '75rem',
+                'content-desc-hero': '45rem',
+                'read-hero': '44rem',
                 'left-cont-footer': '20.25rem',
-                'content-desc-hero': '41.3rem',
 
-            },
-
-            width: {
-                'area-cards-mobile': '43.75rem',
-            },
-
-            height: {
-
-                'area-image-card': '12rem',
-                'area-cards-mobile': '15.3rem',
-                'area-cards-desk': '26.7rem',
-                'area-banner': '29.5rem',
             },
 
             keyframes: {},

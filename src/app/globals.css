@@ -2,13 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  color: #ffffff;
-  -webkit-font-smoothing: antialiased;
-}
-
 html {
   background: #0B0D12;
+}
+
+body {
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {

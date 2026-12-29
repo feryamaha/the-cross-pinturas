@@ -7,41 +7,43 @@ import {
     AccordionTrigger,
 } from "./ui/accordion";
 
+// TODO(Fernando): confirmar política de garantia, formas de pagamento e raio
+// exato de atendimento antes de detalhar essas respostas.
 const questions = [
     {
         question: "Como funciona o orçamento?",
         response:
-            "Você pode pedir o orçamento enviando fotos do ambiente pelo WhatsApp. Para casos mais complexos, fazemos uma visita técnica para avaliar a superfície e fechar um valor justo. O orçamento é apresentado antes de qualquer serviço começar.",
+            "Você pode pedir o orçamento enviando fotos do ambiente. Para casos mais complexos, fazemos uma visita técnica para avaliar a superfície e fechar um valor justo. O orçamento é apresentado antes de qualquer serviço começar.",
     },
     {
         question: "A tinta e os materiais estão inclusos no preço?",
         response:
-            "Sim. O orçamento já considera a tinta e os materiais necessários para o serviço, como massa, selador e acessórios de proteção. TODO(Fernando): confirmar se haverá opções de material à parte ou tinta fornecida pelo cliente.",
+            "O orçamento já considera a tinta e os materiais necessários para o serviço. Se você preferir fornecer algum material, isso é combinado na hora de fechar o valor.",
     },
     {
         question: "Qual o prazo para concluir o serviço?",
         response:
-            "O prazo depende do tamanho do ambiente e do estado da superfície. Depois da avaliação, combinamos um cronograma com você e trabalhamos para cumpri-lo. TODO(Fernando): definir prazo médio de referência para citar no FAQ.",
+            "O prazo depende do tamanho do ambiente e do estado da superfície. Depois da avaliação, combinamos um cronograma com você e trabalhamos para cumpri-lo.",
     },
     {
         question: "Vocês fazem o preparo da parede antes de pintar?",
         response:
-            "Sim. O preparo é parte essencial do serviço: proteção do ambiente, raspagem, lixamento e aplicação de fundo ou selador sempre que necessário. Pintar sem preparo é a principal causa de acabamento desuniforme e descascamento.",
+            "Sim. O preparo é parte essencial do serviço: proteção do ambiente, raspagem, lixamento e aplicação de fundo ou selador sempre que necessário. Pintar sem preparo é a principal causa de acabamento desuniforme.",
     },
     {
         question: "Existe garantia do serviço?",
         response:
-            "TODO(Fernando): confirmar política de garantia da THE CROSS antes de publicar. Até lá, respondemos que a vistoria e o registro do antes e depois fazem parte da entrega para sua segurança.",
+            "As condições de garantia são informadas no orçamento de cada serviço, antes do início do trabalho.",
     },
     {
         question: "Quais as formas de pagamento?",
         response:
-            "TODO(Fernando): confirmar formas de pagamento aceitas (PIX, cartão, dinheiro) e condições antes de publicar.",
+            "As condições e formas de pagamento são combinadas junto com o orçamento, de acordo com o serviço.",
     },
     {
-        question: "Vocês atendem em Marília e região? Qual o raio?",
+        question: "Vocês atendem em Marília e região?",
         response:
-            "Nossa base é Marília/SP e atendemos toda a região. TODO(Fernando): confirmar o raio exato de atendimento e eventuais deslocamentos.",
+            "Nossa base é Marília/SP e atendemos a região. Para confirmar o atendimento da sua cidade, fale com a gente pelo WhatsApp.",
     },
     {
         question: "Posso acompanhar o andamento da obra?",
@@ -52,18 +54,26 @@ const questions = [
 
 export function SectionQuestions() {
     return (
-        <section id="duvidas" className="pt-10 @desktop:pt-28">
+        <section id="duvidas" className="bg-paper text-ink py-16 @desktop:py-28">
             <ContainerGrid>
                 <TitleSection
                     subtitle="Dúvidas frequentes"
                     title="Perguntas e respostas"
                 />
-                <div>
+                <div className="max-w-3xl">
                     <Accordion type="single" collapsible className="w-full">
                         {questions.map(({ question, response }, index) => (
-                            <AccordionItem key={index} value={`question-${index}`}>
-                                <AccordionTrigger>{question}</AccordionTrigger>
-                                <AccordionContent>{response}</AccordionContent>
+                            <AccordionItem
+                                key={index}
+                                value={`question-${index}`}
+                                className="border-ink/15"
+                            >
+                                <AccordionTrigger className="text-ink hover:text-primary">
+                                    {question}
+                                </AccordionTrigger>
+                                <AccordionContent className="text-ink/70">
+                                    {response}
+                                </AccordionContent>
                             </AccordionItem>
                         ))}
                     </Accordion>

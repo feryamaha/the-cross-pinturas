@@ -9,9 +9,8 @@ const serviceOptions = [
     "Pintura interna",
     "Fachada externa",
     "Portões e ferragens",
-    "Pisos e revestimentos",
-    "Pintura para locação/devolução",
-    "Restauração e acabamento",
+    "Pintura para locação/devolução de imóveis",
+    "Restauração e acabamento de superfícies pintadas",
     "Outro / ainda não sei",
 ];
 
@@ -36,28 +35,29 @@ export function SectionOrcamento() {
         : null;
 
     const inputClass =
-        "w-full rounded-xl border border-white border-opacity-10 bg-white bg-opacity-5 px-4 py-3 text-white placeholder:text-white placeholder:text-opacity-40 focus:outline-none focus:border-primary transition-colors";
+        "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink text-base placeholder:text-ink/40 focus:outline-none focus:border-primary transition-colors";
 
     return (
-        <section id="orcamento" className="py-10 @desktop:py-28">
+        <section id="orcamento" className="bg-ink text-white py-16 @desktop:py-28">
             <ContainerGrid>
                 <TitleSection
+                    dark
                     subtitle="Orçamento sem compromisso"
                     title="Conte o que você precisa"
                 />
-                <div className="max-w-2xl mx-auto rounded-2xl border border-gray-border-card bg-gray-area-favorite p-6 @desktop:p-10 space-y-5">
+                <div className="max-w-2xl mx-auto rounded-3xl border border-white/10 bg-ink-soft p-6 @desktop:p-10 space-y-5">
                     <div>
-                        <label htmlFor="orcamento-servico" className="block text-sm font-medium mb-2">
+                        <label htmlFor="orcamento-servico" className="block text-sm font-medium mb-2 text-white/80">
                             Tipo de serviço
                         </label>
                         <select
                             id="orcamento-servico"
                             value={service}
                             onChange={(event) => setService(event.target.value)}
-                            className={inputClass}
+                            className={`${inputClass} bg-ink-soft text-white border-white/15 focus:border-primary`}
                         >
                             {serviceOptions.map((option) => (
-                                <option key={option} value={option} className="bg-gray-area-favorite">
+                                <option key={option} value={option} className="bg-ink-soft text-white">
                                     {option}
                                 </option>
                             ))}
@@ -66,7 +66,7 @@ export function SectionOrcamento() {
 
                     <div className="grid grid-cols-1 @tablet:grid-cols-2 gap-5">
                         <div>
-                            <label htmlFor="orcamento-cidade" className="block text-sm font-medium mb-2">
+                            <label htmlFor="orcamento-cidade" className="block text-sm font-medium mb-2 text-white/80">
                                 Cidade / bairro
                             </label>
                             <input
@@ -75,11 +75,11 @@ export function SectionOrcamento() {
                                 value={city}
                                 onChange={(event) => setCity(event.target.value)}
                                 placeholder="Ex.: Marília — Centro"
-                                className={inputClass}
+                                className={`${inputClass} bg-ink-soft text-white border-white/15 placeholder:text-white/40 focus:border-primary`}
                             />
                         </div>
                         <div>
-                            <label htmlFor="orcamento-medidas" className="block text-sm font-medium mb-2">
+                            <label htmlFor="orcamento-medidas" className="block text-sm font-medium mb-2 text-white/80">
                                 Medidas aproximadas
                             </label>
                             <input
@@ -88,13 +88,13 @@ export function SectionOrcamento() {
                                 value={area}
                                 onChange={(event) => setArea(event.target.value)}
                                 placeholder="Ex.: sala de 4x5 m"
-                                className={inputClass}
+                                className={`${inputClass} bg-ink-soft text-white border-white/15 placeholder:text-white/40 focus:border-primary`}
                             />
                         </div>
                     </div>
 
                     <div>
-                        <label htmlFor="orcamento-detalhes" className="block text-sm font-medium mb-2">
+                        <label htmlFor="orcamento-detalhes" className="block text-sm font-medium mb-2 text-white/80">
                             Descrição do serviço
                         </label>
                         <textarea
@@ -103,7 +103,7 @@ export function SectionOrcamento() {
                             onChange={(event) => setDetails(event.target.value)}
                             rows={4}
                             placeholder="Ex.: pintura interna de sala e quarto, parede com mofo, portão enferrujado..."
-                            className={`${inputClass} resize-y`}
+                            className={`${inputClass} bg-ink-soft text-white border-white/15 placeholder:text-white/40 focus:border-primary resize-y`}
                         />
                     </div>
 
@@ -112,7 +112,7 @@ export function SectionOrcamento() {
                             href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block w-full text-center bg-primary py-4 px-8 rounded-full font-semibold hover:bg-primary-dark transition-all ease-linear"
+                            className="block w-full text-center bg-primary py-4 px-8 rounded-full font-semibold text-white hover:bg-primary-dark transition-all ease-linear"
                         >
                             Enviar pelo WhatsApp
                         </a>
@@ -121,12 +121,12 @@ export function SectionOrcamento() {
                             <button
                                 type="button"
                                 disabled
-                                className="w-full bg-primary py-4 px-8 rounded-full font-semibold opacity-50 cursor-not-allowed"
+                                className="w-full bg-primary py-4 px-8 rounded-full font-semibold text-white opacity-50 cursor-not-allowed"
                             >
                                 Enviar pelo WhatsApp
                             </button>
-                            <p className="text-sm text-white text-opacity-60 text-center">
-                                {/* TODO(Fernando): canal de WhatsApp em configuração — ver WHATSAPP_NUMBER em src/lib/constants.js */}
+                            <p className="text-sm text-white/50 text-center">
+                                {/* TODO(Fernando): configurar WHATSAPP_NUMBER em src/lib/constants.js para ativar o envio */}
                                 O canal de WhatsApp está sendo configurado. Em breve você
                                 poderá enviar seu pedido por aqui.
                             </p>

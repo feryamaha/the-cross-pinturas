@@ -1,121 +1,123 @@
-import { CardFeature } from "./card-feature";
 import { ContainerGrid } from "./container";
 import { TitleSection } from "./title-section";
 
 const processSteps = [
     {
-        step: "1",
-        icon: "ClipboardCheck",
+        step: "01",
         title: "Avaliação",
         description:
-            "Entendemos o que você precisa: ambiente, estado da superfície e resultado esperado.",
+            "Entendemos o ambiente, o estado da superfície e o resultado esperado.",
     },
     {
-        step: "2",
-        icon: "ShieldCheck",
-        title: "Proteção do ambiente",
+        step: "02",
+        title: "Proteção",
         description:
-            "Protegemos piso, móveis e objetos para que a obra não suje o que já está pronto.",
+            "Protegemos piso, móveis e objetos antes de começar a obra.",
     },
     {
-        step: "3",
-        icon: "Brush",
-        title: "Preparo da superfície",
+        step: "03",
+        title: "Preparo",
         description:
-            "Raspagem, lixamento e tratamento de imperfeições antes de qualquer camada de tinta.",
+            "Raspagem, lixamento e tratamento das imperfeições da superfície.",
     },
     {
-        step: "4",
-        icon: "Layers",
-        title: "Fundo e selagem",
+        step: "04",
+        title: "Fundo",
         description:
-            "Aplicamos fundo preparador ou selador sempre que a superfície exigir.",
+            "Selador ou fundo preparador sempre que a superfície exigir.",
     },
     {
-        step: "5",
-        icon: "PaintRoller",
-        title: "Pintura em demãos",
+        step: "05",
+        title: "Pintura",
         description:
-            "Aplicação das camadas de tinta com técnica e cobertura uniforme.",
+            "Aplicação das camadas de tinta com cobertura uniforme.",
     },
     {
-        step: "6",
-        icon: "BadgeCheck",
-        title: "Revisão e entrega registrada",
+        step: "06",
+        title: "Entrega",
         description:
-            "Conferência final do acabamento e registro do antes e depois para sua segurança.",
+            "Revisão final, limpeza e registro do antes e depois.",
     },
 ];
 
 const differentials = [
     {
-        icon: "Camera",
-        title: "Orçamento prévio por fotos",
-        description:
-            "Envie fotos do ambiente e receba uma estimativa antes mesmo da visita.",
+        title: "Orçamento por fotos",
+        description: "Estimativa prévia a partir de fotos do ambiente.",
     },
     {
-        icon: "MapPin",
-        title: "Visita técnica quando necessária",
-        description:
-            "Para casos mais complexos, avaliamos o local presencialmente. TODO(Fernando): confirmar raio de atendimento e se a visita é gratuita.",
+        title: "Visita técnica",
+        description: "Avaliação presencial para os casos mais complexos.",
     },
     {
-        icon: "Calculator",
-        title: "Cálculo de tinta e material",
-        description:
-            "O orçamento já considera tinta e materiais necessários para o serviço.",
-    },
-    {
-        icon: "Clock",
         title: "Prazo combinado",
-        description:
-            "O cronograma é alinhado com você antes do início e respeitado até a entrega.",
+        description: "Cronograma alinhado com você antes do início.",
     },
     {
-        icon: "Images",
         title: "Registro do antes e depois",
-        description:
-            "Fotos do resultado somente com autorização — nada é publicado sem permissão.",
+        description: "Fotos do resultado somente com autorização.",
     },
     {
-        icon: "Sparkles",
         title: "Limpeza pós-pintura",
-        description:
-            "Ao final, o ambiente é limpo e entregue pronto para você usar.",
+        description: "Ambiente entregue limpo e pronto para usar.",
     },
 ];
 
 export function SectionProcess() {
     return (
-        <>
-            <section id="processo" className="py-10 @desktop:py-28">
-                <ContainerGrid>
-                    <TitleSection
-                        subtitle="Como trabalhamos"
-                        title="Processo de trabalho em etapas"
-                    />
-                    <div className="grid grid-cols-1 @tablet:grid-cols-2 @desktop:grid-cols-3 gap-4 @desktop:gap-6">
-                        {processSteps.map((item) => (
-                            <CardFeature key={item.title} {...item} />
-                        ))}
-                    </div>
-                </ContainerGrid>
-            </section>
+        <section id="processo" className="bg-ink text-white py-16 @desktop:py-28">
+            <ContainerGrid>
+                <TitleSection
+                    dark
+                    subtitle="Como trabalhamos"
+                    title="Processo de trabalho em etapas"
+                />
 
-            <section className="py-10 @desktop:py-20">
-                <ContainerGrid>
-                    <TitleSection
-                        subtitle="Confiança e transparência"
-                        title="Por que escolher a THE CROSS"
-                    />
-                    <div className="grid grid-cols-1 @tablet:grid-cols-2 @desktop:grid-cols-3 gap-4 @desktop:gap-6">
+                <ol className="grid grid-cols-1 @tablet:grid-cols-2 @desktop:grid-cols-3 gap-x-10 gap-y-12 mb-24 @desktop:mb-32">
+                    {processSteps.map((item) => (
+                        <li key={item.step} className="border-t border-white/10 pt-6">
+                            <span className="font-Poppins text-4xl @desktop:text-5xl font-bold text-primary/90 block mb-4">
+                                {item.step}
+                            </span>
+                            <h3 className="font-Poppins text-xl font-semibold mb-2">
+                                {item.title}
+                            </h3>
+                            <p className="text-sm @desktop:text-base text-white/65 leading-relaxed">
+                                {item.description}
+                            </p>
+                        </li>
+                    ))}
+                </ol>
+
+                <TitleSection
+                    dark
+                    subtitle="Por que a THE CROSS"
+                    title="O que você pode esperar do serviço"
+                />
+
+                <div className="grid grid-cols-1 @desktop:grid-cols-12 gap-10 @desktop:gap-16">
+                    <p className="@desktop:col-span-4 text-base @desktop:text-lg text-white/70 leading-relaxed">
+                        Trabalho planejado, superfície preparada e acabamento
+                        conferido antes da entrega. Cada detalhe combinado
+                        aparece no orçamento e no cronograma.
+                    </p>
+                    <dl className="@desktop:col-span-8 divide-y divide-white/10 border-y border-white/10">
                         {differentials.map((item) => (
-                            <CardFeature key={item.title} {...item} />
+                            <div
+                                key={item.title}
+                                className="grid grid-cols-1 @tablet:grid-cols-3 gap-1 @tablet:gap-8 py-5"
+                            >
+                                <dt className="font-Poppins font-semibold @tablet:col-span-1">
+                                    {item.title}
+                                </dt>
+                                <dd className="text-sm @desktop:text-base text-white/65 @tablet:col-span-2">
+                                    {item.description}
+                                </dd>
+                            </div>
                         ))}
-                    </div>
-                </ContainerGrid>
-            </section>
-        </>
+                    </dl>
+                </div>
+            </ContainerGrid>
+        </section>
     );
 }
