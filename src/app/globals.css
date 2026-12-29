@@ -2,18 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  background: #0B0D12;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
 
-body {
-  color: #ffffff;
-  -webkit-font-smoothing: antialiased;
-}
+  body {
+    overflow-x: hidden;
+    background: #F7F8FA;
+    color: #141926;
+    -webkit-font-smoothing: antialiased;
+  }
 
-::selection {
-  background: #D7263D;
-  color: #ffffff;
+  img,
+  svg,
+  canvas,
+  video {
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(215, 38, 61, 0.35);
+    border-radius: 12px;
+  }
+
+  ::selection {
+    background: #141926;
+    color: #F7F8FA;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
 .hero-swiper,
@@ -24,4 +56,20 @@ body {
 
 .hero-swiper .swiper-slide {
   position: relative;
+}
+
+/* FAQ: conteúdo claro quando o item está aberto sobre fundo escuro */
+[data-slot="accordion-content"][data-state="open"] {
+  color: #DADEE7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

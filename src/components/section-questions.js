@@ -1,5 +1,4 @@
 import { ContainerGrid } from "./container";
-import { TitleSection } from "./title-section";
 import {
     Accordion,
     AccordionContent,
@@ -54,25 +53,40 @@ const questions = [
 
 export function SectionQuestions() {
     return (
-        <section id="duvidas" className="bg-paper text-ink py-16 @desktop:py-28">
-            <ContainerGrid>
-                <TitleSection
-                    subtitle="Dúvidas frequentes"
-                    title="Perguntas e respostas"
-                />
-                <div className="max-w-3xl">
-                    <Accordion type="single" collapsible className="w-full">
+        <section id="duvidas" className="bg-surface">
+            <ContainerGrid className="py-20 @desktop:py-28">
+                <div className="grid gap-12 @desktop:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] @desktop:gap-20">
+                    <div className="@desktop:sticky @desktop:top-28 @desktop:self-start">
+                        <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-5">
+                            Dúvidas frequentes
+                        </p>
+                        <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[16ch] mb-6">
+                            Perguntas e respostas
+                        </h2>
+                        <p className="text-base @desktop:text-lg text-ink2 max-w-[46ch] leading-[1.6]">
+                            Não encontrou o que procurava? Fale com a gente pelo
+                            orçamento e tire suas dúvidas direto.
+                        </p>
+                    </div>
+
+                    <Accordion
+                        type="single"
+                        collapsible
+                        className="flex flex-col gap-3 w-full"
+                    >
                         {questions.map(({ question, response }, index) => (
                             <AccordionItem
                                 key={index}
                                 value={`question-${index}`}
-                                className="border-ink/15"
+                                className="rounded-card border border-line bg-white px-5 @desktop:px-7 has-[[data-state=open]]:bg-ink has-[[data-state=open]]:border-ink transition-colors duration-200"
                             >
-                                <AccordionTrigger className="text-ink hover:text-primary">
+                                <AccordionTrigger className="font-Poppins text-[17px] @desktop:text-lg font-semibold tracking-[-0.01em] text-ink hover:text-primary data-[state=open]:text-paper py-6">
                                     {question}
                                 </AccordionTrigger>
-                                <AccordionContent className="text-ink/70">
-                                    {response}
+                                <AccordionContent className="pb-6">
+                                    <p className="max-w-[62ch] text-[15px] leading-[1.65]">
+                                        {response}
+                                    </p>
                                 </AccordionContent>
                             </AccordionItem>
                         ))}

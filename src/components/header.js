@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ContainerGrid } from "./container";
 import { getWhatsAppUrl } from "@/lib/constants";
@@ -18,85 +18,130 @@ const ctaHref = getWhatsAppUrl() ?? "#orcamento";
 
 export function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 24);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
+    useEffect(() => {
+        if (!menuOpen) return;
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        return () => {
+            document.body.style.overflow = previous;
+        };
+    }, [menuOpen]);
 
     return (
-        <header className="w-full absolute top-0 left-0 py-5 z-50">
-            <ContainerGrid className="flex items-center justify-between">
-                <Link href="#topo" aria-label="THE CROSS — voltar ao topo" className="flex items-center gap-3">
-                    <span className="block bg-white rounded-xl p-1.5 shadow-lg">
+        <>
+            <header
+                className={`sticky top-0 z-[70] backdrop-blur-[10px] transition-[background-color] duration-300 ${
+                    scrolled ? "bg-base/[0.92]" : "bg-base/85"
+                }`}
+            >
+                <ContainerGrid
+                    className={`flex items-center justify-between gap-6 transition-[height] duration-300 ${
+                        scrolled ? "h-16" : "h-20"
+                    }`}
+                >
+                    <Link href="#topo" aria-label="THE CROSS — voltar ao topo" className="flex items-center gap-3">
                         <Image
                             src="/images/the-cross/logo-the-cross.png"
-                            alt=""
-                            width={40}
-                            height={40}
-                            className="h-9 w-9 @laptop:h-10 @laptop:w-10 object-contain"
+                            alt="THE CROSS"
+                            width={44}
+                            height={44}
+                            className="h-10 w-10 @laptop:h-11 @laptop:w-11 object-contain"
                             priority
                         />
-                    </span>
-                    <span className="flex flex-col leading-none">
-                        <strong className="font-Poppins font-bold text-lg tracking-wide text-white">
-                            THE CROSS
-                        </strong>
-                        <small className="text-[11px] uppercase tracking-[0.2em] text-white text-opacity-70">
-                            Pinturas e Acabamentos
-                        </small>
-                    </span>
-                </Link>
-                <div className="hidden @laptop:flex flex-1 max-w-nav-header items-center justify-between">
-                    <nav className="flex gap-10" aria-label="Navegação principal">
+                        <span className="flex flex-col leading-none">
+                            <strong className="font-Poppins font-bold text-lg tracking-wide text-ink">
+                                THE CROSS
+                            </strong>
+                            <small className="text-[11px] uppercase tracking-[0.18em] text-ink2">
+                                Pinturas e Acabamentos
+                            </small>
+                        </span>
+                    </Link>
+
+                    <nav
+                        className="hidden @laptop:flex items-center gap-9"
+                        aria-label="Navegação principal"
+                    >
                         {itemsNav.map((item) => (
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                className="text-sm font-medium text-white text-opacity-85 hover:text-primary transition-colors ease-linear"
+                                className="text-sm font-medium tracking-[-0.01em] text-ink2 no-underline transition-colors duration-200 hover:text-primary"
                             >
                                 {item.label}
                             </Link>
                         ))}
                     </nav>
-                    <Link
-                        href={ctaHref}
-                        className="bg-primary py-3 px-6 rounded-full text-sm font-semibold text-white hover:bg-primary-dark transition-all ease-linear"
-                    >
-                        Pedir orçamento
-                    </Link>
-                </div>
-                <button
-                    className="w-10 h-10 flex items-center justify-center rounded-full bg-white bg-opacity-10 border border-white border-opacity-15 @laptop:hidden"
-                    onClick={() => setMenuOpen((open) => !open)}
-                    aria-expanded={menuOpen}
-                    aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-                >
-                    {menuOpen ? <X size={20} /> : <Menu size={20} />}
-                </button>
-            </ContainerGrid>
 
-            {menuOpen && (
-                <ContainerGrid className="@laptop:hidden mt-4">
-                    <nav
-                        className="flex flex-col gap-1 rounded-2xl border border-white border-opacity-10 bg-ink p-4"
-                        aria-label="Navegação mobile"
-                    >
-                        {itemsNav.map((item) => (
-                            <Link
-                                key={item.href}
-                                href={item.href}
-                                onClick={() => setMenuOpen(false)}
-                                className="py-3 px-3 rounded-xl font-medium text-white hover:bg-white hover:bg-opacity-5 hover:text-primary transition-colors"
-                            >
-                                {item.label}
-                            </Link>
-                        ))}
+                    <div className="flex items-center gap-4">
                         <Link
                             href={ctaHref}
-                            onClick={() => setMenuOpen(false)}
-                            className="mt-2 bg-primary py-3 px-6 rounded-full font-semibold text-center text-white hover:bg-primary-dark transition-all"
+                            className="hidden @laptop:block whitespace-nowrap rounded-pill bg-ink px-6 py-3 text-sm font-semibold text-paper no-underline transition-colors duration-200 hover:bg-primary"
                         >
                             Pedir orçamento
                         </Link>
-                    </nav>
+                        <button
+                            type="button"
+                            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+                            aria-expanded={menuOpen}
+                            onClick={() => setMenuOpen((open) => !open)}
+                            className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-transparent @laptop:hidden"
+                        >
+                            {menuOpen ? (
+                                <X size={20} className="text-ink" />
+                            ) : (
+                                <Menu size={20} className="text-ink" />
+                            )}
+                        </button>
+                    </div>
                 </ContainerGrid>
+            </header>
+
+            {menuOpen && (
+                <div className="fixed inset-0 z-[80] bg-base @laptop:hidden">
+                    <ContainerGrid className="flex h-full flex-col">
+                        <div className="flex items-center justify-between h-20">
+                            <span className="font-Poppins font-bold text-lg text-ink">THE CROSS</span>
+                            <button
+                                type="button"
+                                aria-label="Fechar menu"
+                                onClick={() => setMenuOpen(false)}
+                                className="flex h-11 w-11 items-center justify-center rounded-xl border border-line"
+                            >
+                                <X size={20} className="text-ink" />
+                            </button>
+                        </div>
+                        <nav className="flex flex-col gap-2 pt-8" aria-label="Navegação mobile">
+                            {itemsNav.map((item) => (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={() => setMenuOpen(false)}
+                                    className="py-4 font-Poppins text-3xl font-semibold text-ink border-b border-line"
+                                >
+                                    {item.label}
+                                </Link>
+                            ))}
+                            <Link
+                                href={ctaHref}
+                                onClick={() => setMenuOpen(false)}
+                                className="mt-8 bg-primary py-4 px-8 rounded-pill font-semibold text-center text-white"
+                            >
+                                Pedir orçamento
+                            </Link>
+                        </nav>
+                    </ContainerGrid>
+                </div>
             )}
-        </header>
+        </>
     );
 }

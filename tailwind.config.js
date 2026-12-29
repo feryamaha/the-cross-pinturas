@@ -23,13 +23,16 @@ module.exports = {
             colors: {
                 'primary': '#D7263D',
                 'primary-dark': '#A81B30',
-                'ink': '#14161B',
-                'ink-soft': '#1E2129',
-                'paper': '#F6F3EE',
-                'paper-dark': '#EAE6DE',
-                'gray-border-card': '#E2DDD2',
-                'gray-area-favorite': '#17191F',
-                'gray-hover-btn-slide': '#1B1F2A',
+                'base': '#F7F8FA',
+                'surface': '#ECEEF3',
+                'line': '#DADEE7',
+                'ink': '#141926',
+                'ink2': '#565D6D',
+                'paper': '#F7F8FA',
+            },
+            borderRadius: {
+                'card': '14px',
+                'pill': '50px',
             },
             maxWidth: {
                 grid: '75rem',

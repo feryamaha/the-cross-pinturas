@@ -1,5 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
 import { ContainerGrid } from "./container";
-import { TitleSection } from "./title-section";
 import { getWhatsAppUrl } from "@/lib/constants";
 
 const services = [
@@ -27,13 +27,13 @@ const services = [
         description:
             "Reparos, retoques e acabamentos finos para recuperar superfícies pintadas desgastadas.",
     },
+    {
+        index: "05",
+        title: "Pintura para locação e devolução",
+        description:
+            "Devolução do imóvel em condições de entrega: paredes neutras e uniformes, sem marcas de uso.",
+    },
 ];
-
-const rentalHighlight = {
-    title: "Pintura para locação e devolução de imóveis",
-    description:
-        "Devolução do imóvel em condições de entrega: paredes neutras e uniformes, sem marcas de uso.",
-};
 
 const ctaHref = getWhatsAppUrl(
     "Olá! Vim pelo site da THE CROSS e quero pedir um orçamento."
@@ -41,50 +41,47 @@ const ctaHref = getWhatsAppUrl(
 
 export function SectionServices() {
     return (
-        <section id="servicos" className="bg-paper text-ink py-16 @desktop:py-28">
-            <ContainerGrid>
-                <TitleSection
-                    subtitle="O que fazemos"
-                    title="Serviços de pintura e acabamento"
-                />
+        <section id="servicos" className="bg-base">
+            <ContainerGrid className="py-20 @desktop:py-28">
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-4">
+                    O que fazemos
+                </p>
+                <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[20ch] mb-6">
+                    Serviços de pintura e acabamento
+                </h2>
+                <p className="text-base @desktop:text-lg text-ink2 max-w-[60ch] leading-[1.55] mb-14 @desktop:mb-20">
+                    Da parede interna ao portão da rua: cada serviço passa pelo
+                    mesmo processo de preparo, demãos e revisão antes da entrega.
+                </p>
 
-                <div className="grid grid-cols-1 @tablet:grid-cols-2 @desktop:grid-cols-4 gap-px bg-ink/10 border border-ink/10 rounded-2xl overflow-hidden">
+                <div className="-mx-3">
                     {services.map((service) => (
-                        <article
+                        <a
                             key={service.index}
-                            className="bg-paper p-7 @desktop:p-8 flex flex-col min-h-64 hover:bg-white transition-colors"
+                            href={ctaHref}
+                            className="group grid gap-4 border-t border-line px-3 @desktop:px-5 py-9 @desktop:py-11 hover:bg-ink hover:rounded-card transition-colors duration-200"
                         >
-                            <span className="font-Poppins text-sm font-bold text-primary mb-8">
-                                {service.index}
-                            </span>
-                            <h3 className="font-Poppins text-xl @desktop:text-2xl font-semibold mb-3">
-                                {service.title}
-                            </h3>
-                            <p className="text-sm @desktop:text-base text-ink/70 leading-relaxed">
+                            <div className="flex items-baseline justify-between gap-4">
+                                <div className="flex items-baseline gap-5">
+                                    <span className="text-sm font-medium text-primary transition-colors duration-200 group-hover:text-primary">
+                                        ({service.index})
+                                    </span>
+                                    <h3 className="font-Poppins text-[clamp(1.4rem,2.4vw,2rem)] font-semibold tracking-[-0.03em] text-ink transition-all duration-200 group-hover:translate-x-1 group-hover:text-paper">
+                                        {service.title}
+                                    </h3>
+                                </div>
+                                <ArrowUpRight
+                                    size={22}
+                                    aria-hidden="true"
+                                    className="shrink-0 text-ink2 transition-all duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-paper"
+                                />
+                            </div>
+                            <p className="max-w-[64ch] text-[15px] @desktop:text-base leading-[1.6] text-ink2 transition-colors duration-200 group-hover:text-neutral-50/70">
                                 {service.description}
                             </p>
-                        </article>
+                        </a>
                     ))}
-                </div>
-
-                <div className="mt-6 rounded-2xl bg-ink text-white p-8 @desktop:p-10 flex flex-col @desktop:flex-row @desktop:items-center justify-between gap-6">
-                    <div className="max-w-2xl">
-                        <span className="block text-sm font-semibold uppercase tracking-widest text-primary mb-3">
-                            Para quem aluga ou gerencia imóveis
-                        </span>
-                        <h3 className="font-Poppins text-2xl @desktop:text-3xl font-semibold mb-3">
-                            {rentalHighlight.title}
-                        </h3>
-                        <p className="text-white/75 leading-relaxed">
-                            {rentalHighlight.description}
-                        </p>
-                    </div>
-                    <a
-                        href={ctaHref}
-                        className="shrink-0 bg-primary py-3.5 px-7 rounded-full font-semibold text-white hover:bg-primary-dark transition-all ease-linear text-center"
-                    >
-                        Pedir orçamento
-                    </a>
+                    <div className="border-t border-line" />
                 </div>
             </ContainerGrid>
         </section>

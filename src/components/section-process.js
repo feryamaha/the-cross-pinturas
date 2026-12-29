@@ -1,5 +1,4 @@
 import { ContainerGrid } from "./container";
-import { TitleSection } from "./title-section";
 
 const processSteps = [
     {
@@ -65,59 +64,85 @@ const differentials = [
 
 export function SectionProcess() {
     return (
-        <section id="processo" className="bg-ink text-white py-16 @desktop:py-28">
-            <ContainerGrid>
-                <TitleSection
-                    dark
-                    subtitle="Como trabalhamos"
-                    title="Processo de trabalho em etapas"
-                />
-
-                <ol className="grid grid-cols-1 @tablet:grid-cols-2 @desktop:grid-cols-3 gap-x-10 gap-y-12 mb-24 @desktop:mb-32">
-                    {processSteps.map((item) => (
-                        <li key={item.step} className="border-t border-white/10 pt-6">
-                            <span className="font-Poppins text-4xl @desktop:text-5xl font-bold text-primary/90 block mb-4">
-                                {item.step}
-                            </span>
-                            <h3 className="font-Poppins text-xl font-semibold mb-2">
-                                {item.title}
-                            </h3>
-                            <p className="text-sm @desktop:text-base text-white/65 leading-relaxed">
-                                {item.description}
+        <>
+            <section id="processo" className="bg-black text-neutral-50 py-20 @desktop:py-28">
+                <ContainerGrid>
+                    <div className="grid gap-12 @desktop:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] @desktop:gap-20">
+                        <div>
+                            <p className="text-xs font-medium uppercase tracking-[0.12em] text-neutral-400 mb-5">
+                                Processo
                             </p>
-                        </li>
-                    ))}
-                </ol>
+                            <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-neutral-50 max-w-[18ch] mb-6">
+                                Seis etapas, do primeiro contato à entrega
+                            </h2>
+                            <p className="text-base @desktop:text-lg text-neutral-50/65 max-w-[46ch] leading-[1.6]">
+                                O mesmo método para cada serviço: avaliar,
+                                proteger, preparar, fundar, pintar e entregar
+                                com revisão.
+                            </p>
+                        </div>
 
-                <TitleSection
-                    dark
-                    subtitle="Por que a THE CROSS"
-                    title="O que você pode esperar do serviço"
-                />
+                        <ol>
+                            {processSteps.map((item) => (
+                                <li
+                                    key={item.step}
+                                    className="flex gap-6 border-t border-white/10 py-6"
+                                >
+                                    <span className="font-Poppins text-sm font-semibold text-primary pt-1 shrink-0 w-8">
+                                        {item.step}
+                                    </span>
+                                    <div>
+                                        <h3 className="font-Poppins text-lg @desktop:text-xl font-semibold text-neutral-50 mb-1.5">
+                                            {item.title}
+                                        </h3>
+                                        <p className="text-[15px] leading-[1.6] text-neutral-50/65">
+                                            {item.description}
+                                        </p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                </ContainerGrid>
+            </section>
 
-                <div className="grid grid-cols-1 @desktop:grid-cols-12 gap-10 @desktop:gap-16">
-                    <p className="@desktop:col-span-4 text-base @desktop:text-lg text-white/70 leading-relaxed">
-                        Trabalho planejado, superfície preparada e acabamento
-                        conferido antes da entrega. Cada detalhe combinado
-                        aparece no orçamento e no cronograma.
-                    </p>
-                    <dl className="@desktop:col-span-8 divide-y divide-white/10 border-y border-white/10">
-                        {differentials.map((item) => (
-                            <div
-                                key={item.title}
-                                className="grid grid-cols-1 @tablet:grid-cols-3 gap-1 @tablet:gap-8 py-5"
-                            >
-                                <dt className="font-Poppins font-semibold @tablet:col-span-1">
-                                    {item.title}
-                                </dt>
-                                <dd className="text-sm @desktop:text-base text-white/65 @tablet:col-span-2">
-                                    {item.description}
-                                </dd>
-                            </div>
-                        ))}
-                    </dl>
-                </div>
-            </ContainerGrid>
-        </section>
+            <section className="bg-surface">
+                <ContainerGrid className="py-20 @desktop:py-28">
+                    <div className="grid gap-12 @desktop:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @desktop:gap-20">
+                        <div className="@desktop:sticky @desktop:top-28 @desktop:self-start">
+                            <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-5">
+                                Por que a THE CROSS
+                            </p>
+                            <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[16ch] mb-6">
+                                O que você pode esperar do serviço
+                            </h2>
+                            <p className="text-base @desktop:text-lg text-ink2 max-w-[44ch] leading-[1.6]">
+                                Trabalho planejado, superfície preparada e
+                                acabamento conferido antes da entrega. Cada
+                                detalhe combinado aparece no orçamento e no
+                                cronograma.
+                            </p>
+                        </div>
+
+                        <dl>
+                            {differentials.map((item) => (
+                                <div
+                                    key={item.title}
+                                    className="grid grid-cols-1 @tablet:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-1 @tablet:gap-8 border-t border-line py-6"
+                                >
+                                    <dt className="font-Poppins text-lg @desktop:text-xl font-semibold tracking-[-0.02em] text-ink">
+                                        {item.title}
+                                    </dt>
+                                    <dd className="text-[15px] @desktop:text-base leading-[1.6] text-ink2">
+                                        {item.description}
+                                    </dd>
+                                </div>
+                            ))}
+                            <div className="border-t border-line" />
+                        </dl>
+                    </div>
+                </ContainerGrid>
+            </section>
+        </>
     );
 }
