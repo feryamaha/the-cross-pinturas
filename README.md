@@ -11,8 +11,8 @@ Projeto Next.js 15 + React 19 + Tailwind CSS 3, refatorado a partir da codebase 
 ## Como rodar
 
 ```bash
-npm install
-npm run dev
+bun install
+bun dev
 ```
 
 Abra http://localhost:3000
@@ -20,8 +20,8 @@ Abra http://localhost:3000
 ## Validação
 
 ```bash
-npm run lint
-npm run build
+bun run lint
+bun run build
 ```
 
 ## Assets autorizados
