@@ -8,18 +8,38 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { ContainerGrid } from "./container";
 
-// TODO(Fernando): substituir o depoimento abaixo por um depoimento real de
-// cliente. Para adicionar novos casos, basta incluir novos itens no array
-// (cada um pode ter sua própria foto e depoimento).
+// TODO(Fernando): substituir os depoimentos abaixo por depoimentos reais de
+// clientes. Para adicionar novos casos, basta incluir novos itens no array.
 const cases = [
     {
-        photo: {
+        title: "Portão branco",
+        before: {
+            src: "/images/the-cross/portao-branco-frente-antes.jpg",
+            alt: "Portão antes da pintura, vista frontal",
+        },
+        after: {
             src: "/images/the-cross/portao-branco-frente.jpg",
             alt: "Portão branco entregue pela THE CROSS, vista frontal",
         },
         testimonial: {
             // TODO(Fernando): depoimento placeholder, trocar pelo real
             quote: "A pintura ficou exatamente como combinamos no orçamento: uniforme, sem manchas e com a casa protegida do início ao fim.",
+            author: "Cliente — Marília/SP",
+        },
+    },
+    {
+        title: "Fachada de residência",
+        before: {
+            src: "/images/the-cross/my-house-antes.jpeg",
+            alt: "Fachada da residência antes da pintura",
+        },
+        after: {
+            src: "/images/the-cross/my-house-depois.jpeg",
+            alt: "Fachada da residência depois da pintura",
+        },
+        testimonial: {
+            // TODO(Fernando): depoimento placeholder, trocar pelo real
+            quote: "A fachada ficou com acabamento de revista: cor uniforme, sem escorridos e entrega dentro do prazo combinado.",
             author: "Cliente — Marília/SP",
         },
     },
@@ -36,12 +56,11 @@ export function SectionProof() {
                     Trabalho real
                 </p>
                 <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[22ch] mb-6">
-                    Um portão branco, entregue em Marília
+                    Antes e depois de trabalhos reais
                 </h2>
                 <p className="text-base @desktop:text-lg text-ink2 max-w-[60ch] leading-[1.55] mb-12 @desktop:mb-16">
-                    Preparo, proteção e acabamento fino: este portão foi
-                    entregue pela THE CROSS. Arraste ou use as setas para
-                    ver os depoimentos.
+                    Preparo, proteção e acabamento fino em cada entrega. Arraste
+                    ou use as setas para ver os casos.
                 </p>
 
                 <Swiper
@@ -56,19 +75,38 @@ export function SectionProof() {
                         setActiveIndex(swiper.realIndex);
                     }}
                     className="rounded-card overflow-hidden border border-line"
-                    aria-label="Depoimentos de clientes"
+                    aria-label="Casos de trabalho antes e depois"
                 >
                     {cases.map((item) => (
-                        <SwiperSlide key={item.photo.src} className="relative">
-                            <div className="relative aspect-[4/3] @desktop:aspect-[21/9] w-full">
-                                <Image
-                                    src={item.photo.src}
-                                    alt={item.photo.alt}
-                                    fill
-                                    className="object-cover"
-                                    sizes="(max-width: 1280px) 100vw, 1200px"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                        <SwiperSlide key={item.title} className="relative">
+                            <div className="relative">
+                                <div className="grid grid-cols-2 gap-2 @desktop:gap-4 p-2 @desktop:p-4 bg-black">
+                                    <figure className="relative aspect-[4/3] @desktop:aspect-[16/9] overflow-hidden rounded-card">
+                                        <Image
+                                            src={item.before.src}
+                                            alt={item.before.alt}
+                                            fill
+                                            className="object-cover"
+                                            sizes="(max-width: 1280px) 50vw, 600px"
+                                        />
+                                        <span className="absolute top-3 left-3 text-[11px] font-medium uppercase tracking-[0.1em] bg-black/60 backdrop-blur-sm text-white py-1.5 px-3 rounded-pill">
+                                            Antes
+                                        </span>
+                                    </figure>
+                                    <figure className="relative aspect-[4/3] @desktop:aspect-[16/9] overflow-hidden rounded-card">
+                                        <Image
+                                            src={item.after.src}
+                                            alt={item.after.alt}
+                                            fill
+                                            className="object-cover"
+                                            sizes="(max-width: 1280px) 50vw, 600px"
+                                        />
+                                        <span className="absolute top-3 left-3 text-[11px] font-medium uppercase tracking-[0.1em] bg-primary py-1.5 px-3 rounded-pill text-white">
+                                            Depois
+                                        </span>
+                                    </figure>
+                                </div>
+                                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
                             </div>
 
                             <figure className="absolute bottom-0 left-0 right-0 p-5 @desktop:p-10">
@@ -85,24 +123,22 @@ export function SectionProof() {
                     ))}
                 </Swiper>
 
-                {cases.length > 1 && (
-                    <div className="mt-6 flex items-center gap-3">
-                        {cases.map((item, index) => (
-                            <button
-                                key={item.photo.src}
-                                type="button"
-                                aria-label={`Ir para o depoimento ${index + 1} de ${cases.length}`}
-                                aria-current={index === activeIndex}
-                                onClick={() => swiperRef.current?.slideToLoop(index)}
-                                className={`h-1.5 rounded-full transition-all duration-200 ${
-                                    index === activeIndex
-                                        ? "w-8 bg-primary"
-                                        : "w-1.5 bg-ink/30 hover:bg-ink/60"
-                                }`}
-                            />
-                        ))}
-                    </div>
-                )}
+                <div className="mt-6 flex items-center gap-3">
+                    {cases.map((item, index) => (
+                        <button
+                            key={item.title}
+                            type="button"
+                            aria-label={`Ir para o caso ${index + 1} de ${cases.length}`}
+                            aria-current={index === activeIndex}
+                            onClick={() => swiperRef.current?.slideToLoop(index)}
+                            className={`h-1.5 rounded-full transition-all duration-200 ${
+                                index === activeIndex
+                                    ? "w-8 bg-primary"
+                                    : "w-1.5 bg-ink/30 hover:bg-ink/60"
+                            }`}
+                        />
+                    ))}
+                </div>
             </ContainerGrid>
         </section>
     );
