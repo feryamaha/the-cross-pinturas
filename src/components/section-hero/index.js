@@ -101,7 +101,7 @@ export function SectionHero() {
                         <p className="text-[11px] @desktop:text-xs font-medium uppercase tracking-[0.16em] text-neutral-300 mb-6">
                             THE CROSS · Pinturas e Acabamentos · Marília/SP
                         </p>
-                        <h1 className="font-Poppins font-semibold text-white text-[clamp(2.4rem,5.4vw,5.4rem)] leading-[1.02] tracking-[-0.04em] mb-6">
+                        <h1 className="font-Poppins font-semibold text-white text-[clamp(2.15rem,4.85vw,4.85rem)] leading-[1.02] tracking-[-0.04em] mb-6">
                             O maior pintor do mundo está pintando a sua casa.
                         </h1>
                         <p className="text-sm italic text-neutral-300 mb-4">
