@@ -45,7 +45,7 @@ const spanClass = [
 
 export function SectionServices() {
     return (
-        <section id="servicos" className="bg-base">
+        <section id="servicos" className="bg-base scroll-mt-40">
             <ContainerGrid className="py-20 @desktop:py-28">
                 <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-4">
                     O que fazemos

@@ -23,11 +23,11 @@ export const metadata = {
     "Pintura residencial e comercial em Marília e região. Preparo, acabamento fino e entrega registrada. Peça seu orçamento pelo WhatsApp.",
   icons: {
     icon: [
-      { url: "/images/the-cross/logo/favicon-somente-cruz.ico", sizes: "any" },
-      { url: "/images/the-cross/logo/logo-somente-cruz-crop-320.png", sizes: "320x320", type: "image/png" },
-      { url: "/images/the-cross/logo/logo-somente-cruz-crop-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/images/the-cross/logo/favicon-cruz-fundo-branco-arredondado.ico", sizes: "any" },
+      { url: "/images/the-cross/logo/favicon-cruz-fundo-branco-arredondado-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/images/the-cross/logo/favicon-cruz-fundo-branco-arredondado-512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: "/images/the-cross/logo/logo-somente-cruz-crop-512.png",
+    apple: "/images/the-cross/logo/favicon-cruz-fundo-branco-arredondado-180.png",
   },
 };
 

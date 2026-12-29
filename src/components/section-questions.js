@@ -53,7 +53,7 @@ const questions = [
 
 export function SectionQuestions() {
     return (
-        <section id="duvidas" className="bg-surface">
+        <section id="duvidas" className="bg-surface scroll-mt-40">
             <ContainerGrid className="py-20 @desktop:py-28">
                 <div className="grid gap-12 @desktop:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] @desktop:gap-20">
                     <div className="@desktop:sticky @desktop:top-28 @desktop:self-start">

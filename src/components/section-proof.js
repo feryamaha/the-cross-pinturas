@@ -51,7 +51,7 @@ export function SectionProof() {
     const swiperRef = useRef(null);
 
     return (
-        <section id="trabalhos" className="bg-base">
+        <section id="trabalhos" className="bg-base scroll-mt-40">
             <ContainerGrid className="py-20 @desktop:py-28">
                 <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-4">
                     Trabalho real
@@ -109,18 +109,17 @@ export function SectionProof() {
                                     </figure>
                                 </div>
                                 <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
+                                <figure className="absolute bottom-0 inset-x-0 px-2 @desktop:px-4 pb-4 @desktop:pb-6">
+                                    <blockquote className="max-w-[52ch]">
+                                        <p className="font-Poppins text-base @desktop:text-2xl font-medium leading-snug tracking-[-0.01em] text-white mb-2 @desktop:mb-3">
+                                            “{item.testimonial.quote}”
+                                        </p>
+                                        <figcaption className="text-[11px] @desktop:text-sm font-medium uppercase tracking-[0.12em] text-white/70">
+                                            {item.testimonial.author}
+                                        </figcaption>
+                                    </blockquote>
+                                </figure>
                             </div>
-
-                            <figure className="absolute bottom-0 left-0 right-0 p-5 @desktop:p-10">
-                                <blockquote className="max-w-[52ch]">
-                                    <p className="font-Poppins text-lg @desktop:text-2xl font-medium leading-snug tracking-[-0.01em] text-white mb-3">
-                                        “{item.testimonial.quote}”
-                                    </p>
-                                    <figcaption className="text-xs @desktop:text-sm font-medium uppercase tracking-[0.12em] text-white/70">
-                                        {item.testimonial.author}
-                                    </figcaption>
-                                </blockquote>
-                            </figure>
                         </SwiperSlide>
                     ))}
                     </Swiper>

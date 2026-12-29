@@ -70,6 +70,8 @@ export function Footer() {
                                         href={getWhatsAppUrl(
                                             `Olá! Vim pelo site da THE CROSS e quero um orçamento de ${item}.`
                                         ) ?? "#orcamento"}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                     >
                                         {item}
                                     </a>
@@ -86,7 +88,18 @@ export function Footer() {
                         A cruz é o pincel do Autor.
                     </p>
                     <div className="text-sm text-neutral-400 space-y-1">
-                        <p>© {new Date().getFullYear()} THE CROSS — Pinturas e Acabamentos. Marília/SP.</p>
+                        <p>Marília/SP e região</p>
+                        <p>
+                            <a
+                                href={getWhatsAppUrl() ?? "#orcamento"}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-neutral-300 hover:text-primary transition-colors"
+                            >
+                                Falar no WhatsApp
+                            </a>
+                        </p>
+                        <p>© {new Date().getFullYear()} THE CROSS — Pinturas e Acabamentos.</p>
                         <p>Feito com preparo, acabamento fino e entrega registrada.</p>
                     </div>
                 </ContainerGrid>

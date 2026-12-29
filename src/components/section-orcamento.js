@@ -33,6 +33,11 @@ export function SectionOrcamento() {
         ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
         : null;
 
+    // Validação mínima: cidade/bairro + (descrição ou medidas).
+    const hasCity = city.trim().length > 0;
+    const hasDetails = details.trim().length > 0 || area.trim().length > 0;
+    const canSubmit = Boolean(whatsappUrl) && hasCity && hasDetails;
+
     const inputClass =
         "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-paper text-base placeholder:text-neutral-400 focus:outline-none focus:border-primary transition-colors";
 
@@ -40,7 +45,7 @@ export function SectionOrcamento() {
         "block text-sm font-medium mb-2 text-neutral-300";
 
     return (
-        <section id="orcamento" className="bg-base">
+        <section id="orcamento" className="bg-base scroll-mt-40">
             <ContainerGrid className="py-20 @desktop:py-28">
                 <div className="rounded-card bg-ink text-paper p-6 @tablet:p-10 @desktop:p-16">
                     <div className="grid gap-12 @desktop:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @desktop:gap-20">
@@ -125,14 +130,30 @@ export function SectionOrcamento() {
                             </div>
 
                             {whatsappUrl ? (
-                                <a
-                                    href={whatsappUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="block w-full text-center bg-paper text-ink py-4 px-8 rounded-pill font-semibold hover:bg-primary hover:text-white transition-colors duration-200"
-                                >
-                                    Enviar pelo WhatsApp
-                                </a>
+                                <>
+                                    <a
+                                        href={canSubmit ? whatsappUrl : undefined}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-disabled={!canSubmit}
+                                        onClick={(event) => {
+                                            if (!canSubmit) event.preventDefault();
+                                        }}
+                                        className={`block w-full text-center py-4 px-8 rounded-pill font-semibold transition-colors duration-200 ${
+                                            canSubmit
+                                                ? "bg-paper text-ink hover:bg-primary hover:text-white"
+                                                : "bg-paper/40 text-ink/50 cursor-not-allowed"
+                                        }`}
+                                    >
+                                        Enviar pelo WhatsApp
+                                    </a>
+                                    {!canSubmit && (
+                                        <p className="text-sm text-neutral-400 text-center">
+                                            Preencha cidade/bairro e descrição ou
+                                            medidas aproximadas para liberar o envio.
+                                        </p>
+                                    )}
+                                </>
                             ) : (
                                 <>
                                     <button

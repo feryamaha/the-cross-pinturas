@@ -77,7 +77,7 @@ const diffSpanClass = [
 export function SectionProcess() {
     return (
         <>
-            <section id="processo" className="bg-black text-neutral-50 py-20 @desktop:py-28">
+            <section id="processo" className="bg-black text-neutral-50 py-20 @desktop:py-28 scroll-mt-40">
                 <ContainerGrid>
                     <p className="text-xs font-medium uppercase tracking-[0.12em] text-neutral-400 mb-4">
                         Processo
