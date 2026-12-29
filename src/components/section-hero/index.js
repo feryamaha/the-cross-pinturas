@@ -97,7 +97,7 @@ export function SectionHero() {
                 </Swiper>
 
                 <ContainerGrid className="relative z-10 w-full pb-10 @desktop:pb-14 pt-28">
-                    <div className="max-w-[720px]">
+                    <div className="max-w-[920px]">
                         <p className="text-[11px] @desktop:text-xs font-medium uppercase tracking-[0.16em] text-neutral-300 mb-6">
                             THE CROSS · Pinturas e Acabamentos · Marília/SP
                         </p>
