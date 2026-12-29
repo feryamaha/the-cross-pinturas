@@ -50,7 +50,7 @@ export function Header() {
                 >
                     <Link href="#topo" aria-label="THE CROSS — voltar ao topo" className="flex items-center">
                         <Image
-                            src="/images/the-cross/logo-the-cross.png"
+                            src="/images/the-cross/logo/logo-pistola-cruz-transparente-320.png"
                             alt="THE CROSS"
                             width={128}
                             height={128}
@@ -106,7 +106,13 @@ export function Header() {
                 <div className="fixed inset-0 z-[80] bg-base @laptop:hidden">
                     <ContainerGrid className="flex h-full flex-col">
                         <div className="flex items-center justify-between h-20">
-                            <span className="font-Poppins font-bold text-lg text-ink">THE CROSS</span>
+                            <Image
+                                src="/images/the-cross/logo/logo-pistola-cruz-transparente-320.png"
+                                alt="THE CROSS"
+                                width={56}
+                                height={56}
+                                className="h-14 w-14 object-contain"
+                            />
                             <button
                                 type="button"
                                 aria-label="Fechar menu"
