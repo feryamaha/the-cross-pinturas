@@ -62,15 +62,15 @@ export function SectionServices() {
                     {services.map((service, index) => (
                         <article
                             key={service.index}
-                            className={`rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-4 ${spanClass[index]}`}
+                            className={`card-light rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-4 ${spanClass[index]}`}
                         >
                             <span className="text-sm font-medium text-primary">
                                 ({service.index})
                             </span>
-                            <h3 className="font-Poppins text-xl @desktop:text-2xl font-semibold tracking-[-0.03em] text-ink">
+                            <h3 className="card-light__title font-Poppins text-xl @desktop:text-2xl font-semibold tracking-[-0.03em]">
                                 {service.title}
                             </h3>
-                            <p className="text-[15px] @desktop:text-base leading-[1.6] text-ink2">
+                            <p className="card-light__muted text-[15px] @desktop:text-base leading-[1.6]">
                                 {service.description}
                             </p>
                         </article>

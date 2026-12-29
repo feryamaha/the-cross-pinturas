@@ -56,6 +56,20 @@
   position: relative;
 }
 
+/* Cards editoriais: cor explícita, independente de utilitários.
+   Garante texto escuro sobre fundo claro em qualquer cenário. */
+.card-light {
+  color: #141926;
+}
+
+.card-light .card-light__muted {
+  color: #3f4757;
+}
+
+.card-light .card-light__title {
+  color: #141926;
+}
+
 /* FAQ: conteúdo claro quando o item está aberto sobre fundo escuro */
 [data-slot="accordion-content"][data-state="open"] {
   color: #DADEE7;

@@ -129,12 +129,12 @@ export function SectionProcess() {
                         {differentials.map((item, index) => (
                             <article
                                 key={item.title}
-                                className={`rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-3 ${diffSpanClass[index]}`}
+                                className={`card-light rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-3 ${diffSpanClass[index]}`}
                             >
-                                <h3 className="font-Poppins text-lg @desktop:text-xl font-semibold tracking-[-0.02em] text-ink">
+                                <h3 className="card-light__title font-Poppins text-lg @desktop:text-xl font-semibold tracking-[-0.02em]">
                                     {item.title}
                                 </h3>
-                                <p className="text-[15px] @desktop:text-base leading-[1.6] text-ink">
+                                <p className="card-light__muted text-[15px] @desktop:text-base leading-[1.6]">
                                     {item.description}
                                 </p>
                             </article>
