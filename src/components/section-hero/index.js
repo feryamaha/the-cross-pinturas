@@ -6,7 +6,6 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Keyboard } from "swiper/modules";
 import "swiper/css";
 import { ContainerGrid } from "../container";
-import { getWhatsAppUrl } from "@/lib/constants";
 
 const slides = [
     {
@@ -23,9 +22,7 @@ const slides = [
     },
 ];
 
-const primaryCta = getWhatsAppUrl(
-    "Olá! Vim pelo site da THE CROSS e quero pedir um orçamento."
-) ?? "#orcamento";
+const primaryCta = "#orcamento";
 
 export function SectionHero() {
     const [activeIndex, setActiveIndex] = useState(0);
@@ -119,7 +116,7 @@ export function SectionHero() {
                                 href={primaryCta}
                                 className="bg-paper text-ink py-3.5 px-7 rounded-pill font-semibold text-[15px] hover:bg-primary hover:text-white transition-colors duration-200 text-center"
                             >
-                                Pedir orçamento pelo WhatsApp
+                                Pedir orçamento
                             </a>
                             <a
                                 href="#processo"

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ContainerGrid } from "./container";
-import { getWhatsAppUrl } from "@/lib/constants";
 
 const itemsNav = [
     { label: "Serviços", href: "#servicos" },
@@ -14,7 +13,8 @@ const itemsNav = [
     { label: "Dúvidas", href: "#duvidas" },
 ];
 
-const ctaHref = getWhatsAppUrl() ?? "#orcamento";
+// CTA sempre leva à seção de orçamento dentro do site.
+const ctaHref = "#orcamento";
 
 export function Header() {
     const [menuOpen, setMenuOpen] = useState(false);

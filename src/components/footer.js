@@ -3,8 +3,6 @@ import Link from "next/link";
 import { ContainerGrid } from "./container";
 import { getWhatsAppUrl } from "@/lib/constants";
 
-const ctaHref = getWhatsAppUrl() ?? "#orcamento";
-
 const navLinks = [
     { label: "Serviços", href: "#servicos" },
     { label: "Processo", href: "#processo" },
@@ -34,41 +32,19 @@ export function Footer() {
                             <Image
                                 src="/images/the-cross/logo-the-cross.png"
                                 alt="THE CROSS"
-                                width={80}
-                                height={80}
-                                className="h-20 w-20 @desktop:h-24 @desktop:w-24 object-contain"
+                                width={240}
+                                height={240}
+                                className="h-60 w-60 @desktop:h-80 @desktop:w-80 object-contain"
                             />
-                            <span className="flex flex-col leading-none">
-                                <strong className="font-Poppins font-bold text-2xl @desktop:text-3xl tracking-wide text-ink">
-                                    THE CROSS
-                                </strong>
-                                <small className="text-xs uppercase tracking-[0.18em] text-ink2">
-                                    Pinturas e Acabamentos
-                                </small>
-                            </span>
+
                         </Link>
-                        <p className="mt-6 font-Poppins text-xl @desktop:text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink max-w-md">
-                            O maior pintor do mundo está pintando a sua casa.
-                        </p>
-                        <p className="mt-2 text-sm italic text-ink2">
-                            “A cruz é o pincel do Autor.”
-                        </p>
-                        <p className="mt-4 text-ink2 max-w-sm leading-relaxed">
-                            Pintura residencial e comercial em Marília/SP e região.
-                        </p>
-                        <a
-                            href={ctaHref}
-                            className="mt-8 inline-block rounded-pill bg-ink px-7 py-3.5 font-semibold text-paper hover:bg-primary transition-colors duration-200"
-                        >
-                            Pedir orçamento
-                        </a>
                     </div>
 
                     <nav className="@desktop:col-span-3" aria-label="Navegação do rodapé">
                         <h3 className="font-Poppins font-semibold text-ink mb-5">
                             Navegação
                         </h3>
-                        <ul className="space-y-3">
+                        <ul className="space-y-6">
                             {navLinks.map((item) => (
                                 <li key={item.href}>
                                     <a
@@ -86,10 +62,17 @@ export function Footer() {
                         <h3 className="font-Poppins font-semibold text-ink mb-5">
                             Serviços
                         </h3>
-                        <ul className="space-y-3">
+                        <ul className="space-y-6">
                             {services.map((item) => (
-                                <li key={item} className="text-ink2">
-                                    {item}
+                                <li key={item}>
+                                    <a
+                                        className="text-ink2 hover:text-primary transition-colors"
+                                        href={getWhatsAppUrl(
+                                            `Olá! Vim pelo site da THE CROSS e quero um orçamento de ${item}.`
+                                        ) ?? "#orcamento"}
+                                    >
+                                        {item}
+                                    </a>
                                 </li>
                             ))}
                         </ul>

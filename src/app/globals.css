@@ -6,11 +6,9 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    overflow-x: hidden;
   }
 
   body {
-    overflow-x: hidden;
     background: #F7F8FA;
     color: #141926;
     -webkit-font-smoothing: antialiased;

@@ -119,7 +119,7 @@ export function SectionProcess() {
                     <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[22ch] mb-6">
                         O que você pode esperar do serviço
                     </h2>
-                    <p className="text-base @desktop:text-lg text-ink2 max-w-[60ch] leading-[1.55] mb-14 @desktop:mb-16">
+                    <p className="text-base @desktop:text-lg text-ink max-w-[60ch] leading-[1.55] mb-14 @desktop:mb-16">
                         Trabalho planejado, superfície preparada e acabamento
                         conferido antes da entrega. Cada detalhe combinado
                         aparece no orçamento e no cronograma.
@@ -134,7 +134,7 @@ export function SectionProcess() {
                                 <h3 className="font-Poppins text-lg @desktop:text-xl font-semibold tracking-[-0.02em] text-ink">
                                     {item.title}
                                 </h3>
-                                <p className="text-[15px] @desktop:text-base leading-[1.6] text-ink2">
+                                <p className="text-[15px] @desktop:text-base leading-[1.6] text-ink">
                                     {item.description}
                                 </p>
                             </article>
