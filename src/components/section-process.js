@@ -62,84 +62,83 @@ const differentials = [
     },
 ];
 
+// Etapas: 3 por linha no desktop (6 itens = 2 fileiras), 2 por linha no tablet.
+const stepSpanClass = "@desktop:col-span-2";
+
+// Diferenciais: mesmo grid dos serviços, 3 no topo e 2 embaixo no desktop.
+const diffSpanClass = [
+    "@desktop:col-span-2",
+    "@desktop:col-span-2",
+    "@desktop:col-span-2",
+    "@desktop:col-span-3",
+    "@desktop:col-span-3 @tablet:col-span-2",
+];
+
 export function SectionProcess() {
     return (
         <>
             <section id="processo" className="bg-black text-neutral-50 py-20 @desktop:py-28">
                 <ContainerGrid>
-                    <div className="grid gap-12 @desktop:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] @desktop:gap-20">
-                        <div>
-                            <p className="text-xs font-medium uppercase tracking-[0.12em] text-neutral-400 mb-5">
-                                Processo
-                            </p>
-                            <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-neutral-50 max-w-[18ch] mb-6">
-                                Seis etapas, do primeiro contato à entrega
-                            </h2>
-                            <p className="text-base @desktop:text-lg text-neutral-50/65 max-w-[46ch] leading-[1.6]">
-                                O mesmo método para cada serviço: avaliar,
-                                proteger, preparar, fundar, pintar e entregar
-                                com revisão.
-                            </p>
-                        </div>
+                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-neutral-400 mb-4">
+                        Processo
+                    </p>
+                    <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-neutral-50 max-w-[22ch] mb-6">
+                        Seis etapas, do primeiro contato à entrega
+                    </h2>
+                    <p className="text-base @desktop:text-lg text-neutral-50/65 max-w-[60ch] leading-[1.55] mb-14 @desktop:mb-16">
+                        O mesmo método para cada serviço: avaliar, proteger,
+                        preparar, fundar, pintar e entregar com revisão.
+                    </p>
 
-                        <ol>
-                            {processSteps.map((item) => (
-                                <li
-                                    key={item.step}
-                                    className="flex gap-6 border-t border-white/10 py-6"
-                                >
-                                    <span className="font-Poppins text-sm font-semibold text-primary pt-1 shrink-0 w-8">
-                                        {item.step}
-                                    </span>
-                                    <div>
-                                        <h3 className="font-Poppins text-lg @desktop:text-xl font-semibold text-neutral-50 mb-1.5">
-                                            {item.title}
-                                        </h3>
-                                        <p className="text-[15px] leading-[1.6] text-neutral-50/65">
-                                            {item.description}
-                                        </p>
-                                    </div>
-                                </li>
-                            ))}
-                        </ol>
+                    <div className="grid grid-cols-1 @tablet:grid-cols-2 @desktop:grid-cols-6 gap-4">
+                        {processSteps.map((item, index) => (
+                            <article
+                                key={item.step}
+                                className={`rounded-card border border-white/10 bg-white/5 p-6 @desktop:p-8 flex flex-col gap-4 ${stepSpanClass}`}
+                            >
+                                <span className="font-Poppins text-sm font-semibold text-primary">
+                                    {item.step}
+                                </span>
+                                <h3 className="font-Poppins text-xl @desktop:text-2xl font-semibold tracking-[-0.03em] text-neutral-50">
+                                    {item.title}
+                                </h3>
+                                <p className="text-[15px] @desktop:text-base leading-[1.6] text-neutral-50/65">
+                                    {item.description}
+                                </p>
+                            </article>
+                        ))}
                     </div>
                 </ContainerGrid>
             </section>
 
             <section className="bg-surface">
                 <ContainerGrid className="py-20 @desktop:py-28">
-                    <div className="grid gap-12 @desktop:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @desktop:gap-20">
-                        <div className="@desktop:sticky @desktop:top-28 @desktop:self-start">
-                            <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-5">
-                                Por que a THE CROSS
-                            </p>
-                            <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[16ch] mb-6">
-                                O que você pode esperar do serviço
-                            </h2>
-                            <p className="text-base @desktop:text-lg text-ink2 max-w-[44ch] leading-[1.6]">
-                                Trabalho planejado, superfície preparada e
-                                acabamento conferido antes da entrega. Cada
-                                detalhe combinado aparece no orçamento e no
-                                cronograma.
-                            </p>
-                        </div>
+                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-4">
+                        Por que a THE CROSS
+                    </p>
+                    <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[22ch] mb-6">
+                        O que você pode esperar do serviço
+                    </h2>
+                    <p className="text-base @desktop:text-lg text-ink2 max-w-[60ch] leading-[1.55] mb-14 @desktop:mb-16">
+                        Trabalho planejado, superfície preparada e acabamento
+                        conferido antes da entrega. Cada detalhe combinado
+                        aparece no orçamento e no cronograma.
+                    </p>
 
-                        <dl>
-                            {differentials.map((item) => (
-                                <div
-                                    key={item.title}
-                                    className="grid grid-cols-1 @tablet:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-1 @tablet:gap-8 border-t border-line py-6"
-                                >
-                                    <dt className="font-Poppins text-lg @desktop:text-xl font-semibold tracking-[-0.02em] text-ink">
-                                        {item.title}
-                                    </dt>
-                                    <dd className="text-[15px] @desktop:text-base leading-[1.6] text-ink2">
-                                        {item.description}
-                                    </dd>
-                                </div>
-                            ))}
-                            <div className="border-t border-line" />
-                        </dl>
+                    <div className="grid grid-cols-1 @tablet:grid-cols-2 @desktop:grid-cols-6 gap-4">
+                        {differentials.map((item, index) => (
+                            <article
+                                key={item.title}
+                                className={`rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-3 ${diffSpanClass[index]}`}
+                            >
+                                <h3 className="font-Poppins text-lg @desktop:text-xl font-semibold tracking-[-0.02em] text-ink">
+                                    {item.title}
+                                </h3>
+                                <p className="text-[15px] @desktop:text-base leading-[1.6] text-ink2">
+                                    {item.description}
+                                </p>
+                            </article>
+                        ))}
                     </div>
                 </ContainerGrid>
             </section>

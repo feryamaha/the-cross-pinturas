@@ -1,6 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
 import { ContainerGrid } from "./container";
-import { getWhatsAppUrl } from "@/lib/constants";
 
 const services = [
     {
@@ -35,9 +33,15 @@ const services = [
     },
 ];
 
-const ctaHref = getWhatsAppUrl(
-    "Olá! Vim pelo site da THE CROSS e quero pedir um orçamento."
-) ?? "#orcamento";
+// Grid: 3 cards no topo e 2 embaixo ocupando a largura total no desktop.
+// No tablet vira 2 colunas; abaixo disso, 1 coluna.
+const spanClass = [
+    "@desktop:col-span-2",
+    "@desktop:col-span-2",
+    "@desktop:col-span-2",
+    "@desktop:col-span-3",
+    "@desktop:col-span-3 @tablet:col-span-2",
+];
 
 export function SectionServices() {
     return (
@@ -49,39 +53,28 @@ export function SectionServices() {
                 <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[20ch] mb-6">
                     Serviços de pintura e acabamento
                 </h2>
-                <p className="text-base @desktop:text-lg text-ink2 max-w-[60ch] leading-[1.55] mb-14 @desktop:mb-20">
+                <p className="text-base @desktop:text-lg text-ink2 max-w-[60ch] leading-[1.55] mb-14 @desktop:mb-16">
                     Da parede interna ao portão da rua: cada serviço passa pelo
                     mesmo processo de preparo, demãos e revisão antes da entrega.
                 </p>
 
-                <div className="-mx-3">
-                    {services.map((service) => (
-                        <a
+                <div className="grid grid-cols-1 @tablet:grid-cols-2 @desktop:grid-cols-6 gap-4">
+                    {services.map((service, index) => (
+                        <article
                             key={service.index}
-                            href={ctaHref}
-                            className="group grid gap-4 border-t border-line px-3 @desktop:px-5 py-9 @desktop:py-11 hover:bg-ink hover:rounded-card transition-colors duration-200"
+                            className={`rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-4 ${spanClass[index]}`}
                         >
-                            <div className="flex items-baseline justify-between gap-4">
-                                <div className="flex items-baseline gap-5">
-                                    <span className="text-sm font-medium text-primary transition-colors duration-200 group-hover:text-primary">
-                                        ({service.index})
-                                    </span>
-                                    <h3 className="font-Poppins text-[clamp(1.4rem,2.4vw,2rem)] font-semibold tracking-[-0.03em] text-ink transition-all duration-200 group-hover:translate-x-1 group-hover:text-paper">
-                                        {service.title}
-                                    </h3>
-                                </div>
-                                <ArrowUpRight
-                                    size={22}
-                                    aria-hidden="true"
-                                    className="shrink-0 text-ink2 transition-all duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-paper"
-                                />
-                            </div>
-                            <p className="max-w-[64ch] text-[15px] @desktop:text-base leading-[1.6] text-ink2 transition-colors duration-200 group-hover:text-neutral-50/70">
+                            <span className="text-sm font-medium text-primary">
+                                ({service.index})
+                            </span>
+                            <h3 className="font-Poppins text-xl @desktop:text-2xl font-semibold tracking-[-0.03em] text-ink">
+                                {service.title}
+                            </h3>
+                            <p className="text-[15px] @desktop:text-base leading-[1.6] text-ink2">
                                 {service.description}
                             </p>
-                        </a>
+                        </article>
                     ))}
-                    <div className="border-t border-line" />
                 </div>
             </ContainerGrid>
         </section>

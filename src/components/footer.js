@@ -34,15 +34,15 @@ export function Footer() {
                             <Image
                                 src="/images/the-cross/logo-the-cross.png"
                                 alt="THE CROSS"
-                                width={56}
-                                height={56}
-                                className="h-14 w-14 object-contain"
+                                width={80}
+                                height={80}
+                                className="h-20 w-20 @desktop:h-24 @desktop:w-24 object-contain"
                             />
                             <span className="flex flex-col leading-none">
-                                <strong className="font-Poppins font-bold text-xl tracking-wide text-ink">
+                                <strong className="font-Poppins font-bold text-2xl @desktop:text-3xl tracking-wide text-ink">
                                     THE CROSS
                                 </strong>
-                                <small className="text-[11px] uppercase tracking-[0.18em] text-ink2">
+                                <small className="text-xs uppercase tracking-[0.18em] text-ink2">
                                     Pinturas e Acabamentos
                                 </small>
                             </span>

@@ -45,23 +45,23 @@ export function Header() {
             >
                 <ContainerGrid
                     className={`flex items-center justify-between gap-6 transition-[height] duration-300 ${
-                        scrolled ? "h-16" : "h-20"
+                        scrolled ? "h-[72px]" : "h-20"
                     }`}
                 >
                     <Link href="#topo" aria-label="THE CROSS — voltar ao topo" className="flex items-center gap-3">
                         <Image
                             src="/images/the-cross/logo-the-cross.png"
                             alt="THE CROSS"
-                            width={44}
-                            height={44}
-                            className="h-10 w-10 @laptop:h-11 @laptop:w-11 object-contain"
+                            width={64}
+                            height={64}
+                            className="h-14 w-14 @laptop:h-16 @laptop:w-16 object-contain"
                             priority
                         />
                         <span className="flex flex-col leading-none">
-                            <strong className="font-Poppins font-bold text-lg tracking-wide text-ink">
+                            <strong className="font-Poppins font-bold text-xl @laptop:text-2xl tracking-wide text-ink">
                                 THE CROSS
                             </strong>
-                            <small className="text-[11px] uppercase tracking-[0.18em] text-ink2">
+                            <small className="text-[11px] @laptop:text-xs uppercase tracking-[0.18em] text-ink2">
                                 Pinturas e Acabamentos
                             </small>
                         </span>
