@@ -48,7 +48,7 @@ export function Header() {
                         scrolled ? "h-24 @laptop:h-28" : "h-32 @laptop:h-36"
                     }`}
                 >
-                    <Link href="#topo" aria-label="THE CROSS — voltar ao topo" className="flex items-center">
+                    <Link href="#topo" aria-label="THE CROSS — voltar ao topo" className="flex items-center gap-4">
                         <Image
                             src="/images/the-cross/logo/logo-pistola-cruz-transparente-320.png"
                             alt="THE CROSS"
@@ -61,6 +61,14 @@ export function Header() {
                             } object-contain transition-[height,width] duration-300`}
                             priority
                         />
+                        <span className="flex flex-col leading-none">
+                            <strong className="font-Poppins font-bold tracking-wide text-ink text-xl @laptop:text-3xl">
+                                THE CROSS
+                            </strong>
+                            <small className="text-[11px] @laptop:text-sm uppercase tracking-[0.18em] text-ink2">
+                                Pinturas e Acabamentos
+                            </small>
+                        </span>
                     </Link>
 
                     <nav
