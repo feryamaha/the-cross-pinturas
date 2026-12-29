@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wallP" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#333845"/>
+      <stop offset="1" stop-color="#262b36"/>
+    </linearGradient>
+    <linearGradient id="floorP" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a6f4d"/>
+      <stop offset="1" stop-color="#5e4a33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#wallP)"/>
+  <rect y="520" width="1600" height="380" fill="url(#floorP)"/>
+  <g stroke="#4c3d2b" stroke-width="6" opacity="0.8">
+    <line x1="0" y1="600" x2="1600" y2="600"/>
+    <line x1="0" y1="700" x2="1600" y2="700"/>
+    <line x1="0" y1="810" x2="1600" y2="810"/>
+    <line x1="200" y1="520" x2="120" y2="900"/>
+    <line x1="600" y1="520" x2="560" y2="900"/>
+    <line x1="1000" y1="520" x2="1040" y2="900"/>
+    <line x1="1400" y1="520" x2="1480" y2="900"/>
+  </g>
+  <rect x="180" y="160" width="420" height="300" rx="8" fill="#22262f" stroke="#454c5e" stroke-width="8"/>
+  <rect x="220" y="200" width="340" height="220" fill="#1a1e28"/>
+  <circle cx="390" cy="330" r="60" fill="#d7263d" opacity="0.85"/>
+  <rect x="760" y="120" width="300" height="120" rx="10" fill="#2c3242" stroke="#454c5e" stroke-width="8"/>
+  <rect x="800" y="160" width="220" height="20" rx="10" fill="#d7263d" opacity="0.9"/>
+  <rect x="800" y="200" width="160" height="16" rx="8" fill="#8b95ad" opacity="0.6"/>
+  <ellipse cx="1250" cy="760" rx="260" ry="60" fill="#3a2f22" opacity="0.6"/>
+</svg>

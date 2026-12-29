@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2430"/>
+      <stop offset="1" stop-color="#14171f"/>
+    </linearGradient>
+    <linearGradient id="gate" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9e2d4"/>
+      <stop offset="1" stop-color="#cfc5ae"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgG)"/>
+  <rect y="640" width="1600" height="260" fill="#101319"/>
+  <rect x="480" y="180" width="640" height="480" rx="10" fill="url(#gate)"/>
+  <g stroke="#b3a88f" stroke-width="14">
+    <line x1="560" y1="200" x2="560" y2="640"/>
+    <line x1="660" y1="200" x2="660" y2="640"/>
+    <line x1="760" y1="200" x2="760" y2="640"/>
+    <line x1="860" y1="200" x2="860" y2="640"/>
+    <line x1="960" y1="200" x2="960" y2="640"/>
+    <line x1="1040" y1="200" x2="1040" y2="640"/>
+  </g>
+  <g stroke="#b3a88f" stroke-width="12">
+    <line x1="500" y1="320" x2="1100" y2="320"/>
+    <line x1="500" y1="470" x2="1100" y2="470"/>
+  </g>
+  <rect x="470" y="160" width="660" height="34" rx="8" fill="#8f8672"/>
+  <rect x="740" y="420" width="120" height="18" rx="9" fill="#6d6552"/>
+  <rect x="300" y="200" width="140" height="460" fill="#232833"/>
+  <rect x="1160" y="200" width="140" height="460" fill="#232833"/>
+  <rect x="0" y="700" width="1600" height="14" fill="#d7263d" opacity="0.8"/>
+</svg>

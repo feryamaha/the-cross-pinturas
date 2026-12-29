@@ -6,12 +6,29 @@ Landing page da THE CROSS, empresa de pintura residencial e comercial em Maríli
 >
 > A cruz é o pincel do Autor.
 
-Este repositório será desenvolvido a partir da estrutura do projeto NFTs-CodeBoost-, refatorada para a identidade, os serviços e o funil de orçamento da THE CROSS.
+Projeto Next.js 15 + React 19 + Tailwind CSS 3, refatorado a partir da codebase base do CodeBoost (mantida localmente em `NFTs-CodeBoost--main/`, ignorada pelo git).
+
+## Como rodar
+
+```bash
+npm install
+npm run dev
+```
+
+Abra http://localhost:3000
+
+## Validação
+
+```bash
+npm run lint
+npm run build
+```
 
 ## Assets autorizados
 
-As imagens em `public/images/the-cross/` incluem a logo aprovada e fotos finais autorizadas de portão branco entregue. Imagens ilustrativas futuras devem ser identificadas como ilustrativas e não como trabalhos executados.
+As imagens em `public/images/the-cross/` incluem a logo aprovada e fotos finais autorizadas de portão branco entregue. Imagens ilustrativas são identificadas como ilustrativas e não como trabalhos executados.
 
-## Próximo passo
+## Pendências
 
-Executar o prompt em `DEVIN_PROMPT.md` para refatorar a codebase base para a landing page da THE CROSS.
+- Número oficial de WhatsApp: configurar `WHATSAPP_NUMBER` em `src/lib/constants.js` (enquanto vazio, os CTAs rolam para a seção de orçamento).
+- Confirmar garantia, formas de pagamento e raio de atendimento (marcados como `TODO(Fernando)` no código).
