@@ -45,7 +45,7 @@ export function Header() {
             >
                 <ContainerGrid
                     className={`flex items-center justify-between gap-6 transition-[height] duration-300 ${
-                        scrolled ? "h-20" : "h-24 @laptop:h-28"
+                        scrolled ? "h-24 @laptop:h-28" : "h-32 @laptop:h-36"
                     }`}
                 >
                     <Link href="#topo" aria-label="THE CROSS — voltar ao topo" className="flex items-center">
@@ -56,8 +56,8 @@ export function Header() {
                             height={128}
                             className={`${
                                 scrolled
-                                    ? "h-12 w-12 @laptop:h-16 @laptop:w-16"
-                                    : "h-16 w-16 @laptop:h-24 @laptop:w-24"
+                                    ? "h-14 w-14 @laptop:h-20 @laptop:w-20"
+                                    : "h-20 w-20 @laptop:h-28 @laptop:w-28"
                             } object-contain transition-[height,width] duration-300`}
                             priority
                         />
