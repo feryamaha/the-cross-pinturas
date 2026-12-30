@@ -1,4 +1,5 @@
 import { ContainerGrid } from "./container";
+import { LiquidCard } from "./fx/liquid-card";
 import { Reveal, RevealGroup, RevealItem, RevealLines } from "./ui/reveal";
 
 const processSteps = [
@@ -108,7 +109,10 @@ export function SectionProcess() {
                                 className={stepSpanClass}
                                 preset="rise"
                             >
-                                <article className="fx-card fx-card--dark rounded-card border border-white/10 bg-white/5 p-6 @desktop:p-8 flex flex-col gap-4 h-full">
+                                <LiquidCard
+                                    className="fx-card fx-card--dark rounded-card border border-white/10 bg-white/5"
+                                    contentClassName="p-6 @desktop:p-8 flex flex-col gap-4"
+                                >
                                     <span className="font-Poppins text-sm font-semibold text-primary">
                                         {item.step}
                                     </span>
@@ -118,7 +122,7 @@ export function SectionProcess() {
                                     <p className="text-[15px] @desktop:text-base leading-[1.6] text-neutral-50/65">
                                         {item.description}
                                     </p>
-                                </article>
+                                </LiquidCard>
                             </RevealItem>
                         ))}
                     </RevealGroup>
@@ -156,14 +160,17 @@ export function SectionProcess() {
                                 className={diffSpanClass[index]}
                                 preset="rise"
                             >
-                                <article className="card-light fx-card fx-card--light rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-3 h-full">
+                                <LiquidCard
+                                    className="card-light fx-card fx-card--light rounded-card border border-line bg-white"
+                                    contentClassName="p-6 @desktop:p-8 flex flex-col gap-3"
+                                >
                                     <h3 className="card-light__title font-Poppins text-lg @desktop:text-xl font-semibold tracking-[-0.02em]">
                                         {item.title}
                                     </h3>
                                     <p className="card-light__muted text-[15px] @desktop:text-base leading-[1.6]">
                                         {item.description}
                                     </p>
-                                </article>
+                                </LiquidCard>
                             </RevealItem>
                         ))}
                     </RevealGroup>

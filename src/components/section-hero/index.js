@@ -7,6 +7,7 @@ import { Autoplay, Keyboard } from "swiper/modules";
 import { motion } from "framer-motion";
 import "swiper/css";
 import { ContainerGrid } from "../container";
+import { useMagnetic } from "../fx/use-magnetic";
 
 const slides = [
     {
@@ -46,6 +47,7 @@ export function SectionHero() {
     const [activeIndex, setActiveIndex] = useState(0);
     const [reducedMotion, setReducedMotion] = useState(false);
     const swiperRef = useRef(null);
+    const magnetic = useMagnetic();
 
     useEffect(() => {
         const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -152,13 +154,17 @@ export function SectionHero() {
                         >
                             <a
                                 href={primaryCta}
-                                className="bg-paper text-ink py-3.5 px-7 rounded-pill font-semibold text-[15px] hover:bg-primary hover:text-white transition-colors duration-[250ms] text-center"
+                                onMouseMove={magnetic.onMouseMove}
+                                onMouseLeave={magnetic.onMouseLeave}
+                                className="bg-paper text-ink py-3.5 px-7 rounded-pill font-semibold text-[15px] hover:bg-primary hover:text-white transition-[color,background-color,transform] duration-[250ms] text-center"
                             >
                                 Pedir orçamento
                             </a>
                             <a
                                 href="#processo"
-                                className="border border-white/40 py-3.5 px-7 rounded-pill font-semibold text-[15px] text-white hover:border-primary hover:text-primary transition-colors duration-[250ms] text-center"
+                                onMouseMove={magnetic.onMouseMove}
+                                onMouseLeave={magnetic.onMouseLeave}
+                                className="border border-white/40 py-3.5 px-7 rounded-pill font-semibold text-[15px] text-white hover:border-primary hover:text-primary transition-[color,border-color,transform] duration-[250ms] text-center"
                             >
                                 Ver como trabalhamos
                             </a>

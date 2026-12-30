@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ContainerGrid } from "./container";
+import { useMagnetic } from "./fx/use-magnetic";
 
 const itemsNav = [
     { label: "Serviços", href: "#servicos" },
@@ -19,6 +20,7 @@ const ctaHref = "#orcamento";
 export function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const magnetic = useMagnetic();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 24);
@@ -91,7 +93,9 @@ export function Header() {
                     <div className="flex items-center gap-4">
                         <Link
                             href={ctaHref}
-                            className="hidden @laptop:block whitespace-nowrap rounded-pill bg-ink px-6 py-3 text-sm font-semibold text-paper no-underline transition-colors duration-[250ms] hover:bg-primary"
+                            onMouseMove={magnetic.onMouseMove}
+                            onMouseLeave={magnetic.onMouseLeave}
+                            className="hidden @laptop:block whitespace-nowrap rounded-pill bg-ink px-6 py-3 text-sm font-semibold text-paper no-underline transition-[color,background-color,transform] duration-[250ms] hover:bg-primary"
                         >
                             Pedir orçamento
                         </Link>

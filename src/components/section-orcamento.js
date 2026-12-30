@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { ContainerGrid } from "./container";
+import { SplashOnHover } from "./fx/splash-on-hover";
+import { useMagnetic } from "./fx/use-magnetic";
 import { Reveal, RevealLines } from "./ui/reveal";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 
@@ -38,6 +40,7 @@ export function SectionOrcamento() {
     const hasCity = city.trim().length > 0;
     const hasDetails = details.trim().length > 0 || area.trim().length > 0;
     const canSubmit = Boolean(whatsappUrl) && hasCity && hasDetails;
+    const magnetic = useMagnetic();
 
     const inputClass =
         "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-paper text-base placeholder:text-neutral-400 focus:outline-none focus:border-primary transition-colors";
@@ -49,7 +52,8 @@ export function SectionOrcamento() {
         <section id="orcamento" className="bg-base scroll-mt-40">
             <ContainerGrid className="py-20 @desktop:py-28">
                 <Reveal preset="scale" delay={0.1}>
-                <div className="rounded-card bg-ink text-paper p-6 @tablet:p-10 @desktop:p-16">
+                <SplashOnHover className="rounded-card bg-ink text-paper overflow-hidden">
+                <div className="p-6 @tablet:p-10 @desktop:p-16">
                     <div className="grid gap-12 @desktop:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @desktop:gap-20">
                         <div>
                             <p className="text-xs font-medium uppercase tracking-[0.12em] text-neutral-400 mb-5">
@@ -145,7 +149,13 @@ export function SectionOrcamento() {
                                         onClick={(event) => {
                                             if (!canSubmit) event.preventDefault();
                                         }}
-                                        className={`block w-full text-center py-4 px-8 rounded-pill font-semibold transition-colors duration-[250ms] ${
+                                        {...(canSubmit
+                                            ? {
+                                                  onMouseMove: magnetic.onMouseMove,
+                                                  onMouseLeave: magnetic.onMouseLeave,
+                                              }
+                                            : {})}
+                                        className={`block w-full text-center py-4 px-8 rounded-pill font-semibold transition-[color,background-color,transform] duration-[250ms] ${
                                             canSubmit
                                                 ? "bg-paper text-ink hover:bg-primary hover:text-white"
                                                 : "bg-paper/40 text-ink/50 cursor-not-allowed"
@@ -179,6 +189,7 @@ export function SectionOrcamento() {
                         </form>
                     </div>
                 </div>
+                </SplashOnHover>
                 </Reveal>
             </ContainerGrid>
         </section>

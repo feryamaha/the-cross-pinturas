@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ContainerGrid } from "./container";
 import { FooterDistortion } from "./fx/footer-distortion";
+import { SplashOnHover } from "./fx/splash-on-hover";
 import { RevealGroup, RevealItem } from "./ui/reveal";
 import { getWhatsAppUrl } from "@/lib/constants";
 
@@ -91,6 +92,7 @@ export function Footer() {
             </ContainerGrid>
 
             <div className="bg-black text-neutral-50">
+                <SplashOnHover>
                 <ContainerGrid className="py-10 @desktop:py-14 flex flex-col @desktop:flex-row items-start @desktop:items-end justify-between gap-6">
                     <p className="font-Poppins font-semibold text-2xl @desktop:text-4xl tracking-[-0.03em] text-neutral-50 max-w-[24ch] leading-[1.1]">
                         A cruz é o pincel do Autor.
@@ -111,6 +113,7 @@ export function Footer() {
                         <p>Feito com preparo, acabamento fino e entrega registrada.</p>
                     </div>
                 </ContainerGrid>
+                </SplashOnHover>
             </div>
         </footer>
     );
