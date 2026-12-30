@@ -22,8 +22,8 @@ const services = [
 export function Footer() {
     return (
         <footer className="bg-surface">
-            <ContainerGrid className="py-16 @desktop:py-20">
-                <div className="grid grid-cols-2 @desktop:grid-cols-12 gap-x-8 gap-y-12 @desktop:gap-8">
+            <ContainerGrid className="py-8 @desktop:py-8">
+                <div className="grid grid-cols-2 @desktop:grid-cols-12 gap-x-8 gap-y-8 @desktop:gap-8">
                     <div className="col-span-2 @desktop:col-span-5 flex justify-center @desktop:justify-start">
                         <Link
                             href="#topo"
@@ -91,7 +91,7 @@ export function Footer() {
             </ContainerGrid>
 
             <div className="bg-black text-neutral-50">
-                <ContainerGrid className="py-10 @desktop:py-14 flex flex-col @desktop:flex-row items-start @desktop:items-end justify-between gap-6">
+                <ContainerGrid className="py-10 @desktop:py-12 flex flex-col @desktop:flex-row items-start @desktop:items-end justify-between gap-6">
                     <p className="font-Poppins font-semibold text-2xl @desktop:text-4xl tracking-[-0.03em] text-neutral-50 max-w-[24ch] leading-[1.1]">
                         A cruz é o pincel do Autor.
                     </p>
