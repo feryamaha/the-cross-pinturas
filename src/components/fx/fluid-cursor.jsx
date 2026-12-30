@@ -35,6 +35,10 @@ export function FluidCursor() {
             SPLAT_RADIUS: preset.SPLAT_RADIUS,
             threshold: preset.threshold,
             softness: preset.softness,
+            // Calibração THE CROSS: dissipação mais rápida que o preset Ink
+            // original (0.97) para o rastro sumir mais depressa.
+            DYE_DISSIPATION: 0.94,
+            VELOCITY_DISSIPATION: 0.96,
         };
 
         let fluid = null;

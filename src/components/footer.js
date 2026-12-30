@@ -107,6 +107,17 @@ export function Footer() {
                                 Falar no WhatsApp
                             </a>
                         </p>
+                        <p>
+                            Feito por:{" "}
+                            <a
+                                href="https://aydara-design.vercel.app"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-neutral-300 hover:text-primary transition-colors"
+                            >
+                                Aydara Design
+                            </a>
+                        </p>
                         <p>© {new Date().getFullYear()} THE CROSS — Pinturas e Acabamentos.</p>
                         <p>Feito com preparo, acabamento fino e entrega registrada.</p>
                     </div>
