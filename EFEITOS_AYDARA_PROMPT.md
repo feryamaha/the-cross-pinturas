@@ -14,6 +14,15 @@ Antes de editar, sincronize o local com o remoto oficial:
 https://github.com/feryamaha/the-cross-pinturas.git
 Branch: main
 
+DEPENDÊNCIAS OBRIGATÓRIAS — SEM SUBSTITUTO CASEIRO
+- Instale e use framer-motion, como na Aydara, para reveal de títulos, entrada em cascata, hover editorial, microinterações e FAQ.
+- Instale e use three somente para o GridDistortion do footer, com dynamic import e sem SSR, como na Aydara.
+- Confira as versões no package.json da Aydara e use versões compatíveis; se three@0.185.1 e framer-motion@12.43.0 já estiverem instalados localmente, mantenha e use, não reverta.
+- Proibido trocar framer-motion por CSS caseiro, IntersectionObserver caseiro ou animação improvisada onde o prompt pede efeito da Aydara.
+- Proibido trocar o GridDistortion WebGL por CSS, SVG ou deformação falsa.
+- Cursor pincel com rastro vermelho pode usar canvas/requestAnimationFrame leve, porque é efeito novo da THE CROSS, mas reveals/hover/FAQ são framer-motion.
+- Se alguma dependência falhar, pare e reporte o erro exato. Não invente substituto sem autorização de Fernando.
+
 REGRA PRINCIPAL
 A UI atual da THE CROSS foi aprovada por Fernando. Não redesenhe a página, não mude serviços, textos comerciais, prova real, formulário ou estrutura aprovada.
 Adicione somente camada de efeitos visuais premium, com identidade THE CROSS: preto grafite, branco quente e vermelho da cruz.
