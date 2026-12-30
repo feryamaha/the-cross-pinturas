@@ -38,37 +38,13 @@ export function Footer() {
                         </Link>
                     </div>
 
-                    <nav className="@desktop:col-span-3" aria-label="Navegação do rodapé">
-                        {/* mobile: ocupa 1 das 2 colunas, ao lado de Serviços */}
-                        <h3 className="font-Poppins font-semibold text-ink mb-5">
-                            Navegação
-                        </h3>
-                        <RevealGroup
-                            as="ul"
-                            className="space-y-6"
-                            preset="rise"
-                            stagger={0.07}
-                        >
-                            {navLinks.map((item) => (
-                                <RevealItem key={item.href} as="li" preset="rise">
-                                    <a
-                                        className="text-ink2 hover:text-primary transition-colors"
-                                        href={item.href}
-                                    >
-                                        {item.label}
-                                    </a>
-                                </RevealItem>
-                            ))}
-                        </RevealGroup>
-                    </nav>
-
                     <div className="@desktop:col-span-4">
                         <h3 className="font-Poppins font-semibold text-ink mb-5">
                             Serviços
                         </h3>
                         <RevealGroup
                             as="ul"
-                            className="space-y-6"
+                            className="space-y-3 @desktop:space-y-6"
                             preset="rise"
                             stagger={0.07}
                         >
@@ -88,6 +64,29 @@ export function Footer() {
                             ))}
                         </RevealGroup>
                     </div>
+
+                    <nav className="@desktop:col-span-3" aria-label="Navegação do rodapé">
+                        <h3 className="font-Poppins font-semibold text-ink mb-5">
+                            Navegação
+                        </h3>
+                        <RevealGroup
+                            as="ul"
+                            className="space-y-3 @desktop:space-y-6"
+                            preset="rise"
+                            stagger={0.07}
+                        >
+                            {navLinks.map((item) => (
+                                <RevealItem key={item.href} as="li" preset="rise">
+                                    <a
+                                        className="text-ink2 hover:text-primary transition-colors"
+                                        href={item.href}
+                                    >
+                                        {item.label}
+                                    </a>
+                                </RevealItem>
+                            ))}
+                        </RevealGroup>
+                    </nav>
                 </div>
             </ContainerGrid>
 
