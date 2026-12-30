@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
 import { ContainerGrid } from "./container";
 
 const itemsNav = [
@@ -20,7 +19,6 @@ const ctaHref = "#orcamento";
 export function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const reduceMotion = useReducedMotion();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 24);
@@ -91,18 +89,12 @@ export function Header() {
                     </nav>
 
                     <div className="flex items-center gap-4">
-                        <motion.div
-                            whileHover={reduceMotion ? undefined : { scale: 1.04 }}
-                            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-                            className="hidden @laptop:block"
+                        <Link
+                            href={ctaHref}
+                            className="hidden @laptop:block whitespace-nowrap rounded-pill bg-ink px-6 py-3 text-sm font-semibold text-paper no-underline transition-colors duration-[250ms] hover:bg-primary"
                         >
-                            <Link
-                                href={ctaHref}
-                                className="whitespace-nowrap rounded-pill bg-ink px-6 py-3 text-sm font-semibold text-paper no-underline transition-colors duration-200 hover:bg-primary"
-                            >
-                                Pedir orçamento
-                            </Link>
-                        </motion.div>
+                            Pedir orçamento
+                        </Link>
                         <button
                             type="button"
                             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
@@ -151,18 +143,13 @@ export function Header() {
                                     {item.label}
                                 </Link>
                             ))}
-                            <motion.div
-                                whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-                                className="mt-8"
+                            <Link
+                                href={ctaHref}
+                                onClick={() => setMenuOpen(false)}
+                                className="mt-8 block bg-primary py-4 px-8 rounded-pill font-semibold text-center text-white transition-colors duration-[250ms] hover:bg-ink"
                             >
-                                <Link
-                                    href={ctaHref}
-                                    onClick={() => setMenuOpen(false)}
-                                    className="block bg-primary py-4 px-8 rounded-pill font-semibold text-center text-white"
-                                >
-                                    Pedir orçamento
-                                </Link>
-                            </motion.div>
+                                Pedir orçamento
+                            </Link>
                         </nav>
                     </ContainerGrid>
                 </div>

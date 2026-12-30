@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ContainerGrid } from "./container";
 import { FooterDistortion } from "./fx/footer-distortion";
@@ -31,14 +30,11 @@ export function Footer() {
                             className="inline-flex items-center gap-4"
                             aria-label="THE CROSS — voltar ao topo"
                         >
-                            <Image
+                            <FooterDistortion
                                 src="/images/the-cross/logo-the-cross.png"
-                                alt="THE CROSS"
-                                width={240}
-                                height={240}
-                                className="h-60 w-60 @desktop:h-80 @desktop:w-80 object-contain"
+                                className="h-60 w-60 @desktop:h-80 @desktop:w-80"
+                                sizes="320px"
                             />
-
                         </Link>
                     </div>
 
@@ -95,11 +91,10 @@ export function Footer() {
             </ContainerGrid>
 
             <div className="bg-black text-neutral-50">
-                <ContainerGrid className="py-10 @desktop:py-14 flex flex-col @desktop:flex-row items-center @desktop:items-end justify-between gap-8">
+                <ContainerGrid className="py-10 @desktop:py-14 flex flex-col @desktop:flex-row items-start @desktop:items-end justify-between gap-6">
                     <p className="font-Poppins font-semibold text-2xl @desktop:text-4xl tracking-[-0.03em] text-neutral-50 max-w-[24ch] leading-[1.1]">
                         A cruz é o pincel do Autor.
                     </p>
-                    <FooterDistortion />
                     <div className="text-sm text-neutral-400 space-y-1">
                         <p>Marília/SP e região</p>
                         <p>

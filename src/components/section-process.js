@@ -1,5 +1,5 @@
 import { ContainerGrid } from "./container";
-import { FxCard, Reveal, RevealGroup, RevealItem, RevealLines } from "./ui/reveal";
+import { Reveal, RevealGroup, RevealItem, RevealLines } from "./ui/reveal";
 
 const processSteps = [
     {
@@ -108,7 +108,7 @@ export function SectionProcess() {
                                 className={stepSpanClass}
                                 preset="rise"
                             >
-                                <FxCard className="fx-card fx-card--dark rounded-card border border-white/10 bg-white/5 p-6 @desktop:p-8 flex flex-col gap-4 h-full">
+                                <article className="fx-card fx-card--dark rounded-card border border-white/10 bg-white/5 p-6 @desktop:p-8 flex flex-col gap-4 h-full">
                                     <span className="font-Poppins text-sm font-semibold text-primary">
                                         {item.step}
                                     </span>
@@ -118,7 +118,7 @@ export function SectionProcess() {
                                     <p className="text-[15px] @desktop:text-base leading-[1.6] text-neutral-50/65">
                                         {item.description}
                                     </p>
-                                </FxCard>
+                                </article>
                             </RevealItem>
                         ))}
                     </RevealGroup>
@@ -156,14 +156,14 @@ export function SectionProcess() {
                                 className={diffSpanClass[index]}
                                 preset="rise"
                             >
-                                <FxCard className="card-light fx-card fx-card--light rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-3 h-full">
+                                <article className="card-light fx-card fx-card--light rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-3 h-full">
                                     <h3 className="card-light__title font-Poppins text-lg @desktop:text-xl font-semibold tracking-[-0.02em]">
                                         {item.title}
                                     </h3>
                                     <p className="card-light__muted text-[15px] @desktop:text-base leading-[1.6]">
                                         {item.description}
                                     </p>
-                                </FxCard>
+                                </article>
                             </RevealItem>
                         ))}
                     </RevealGroup>

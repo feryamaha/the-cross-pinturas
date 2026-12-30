@@ -9,11 +9,10 @@ const GridDistortion = dynamic(() => import("@/components/ui/grid-distortion"), 
     ssr: false,
 });
 
-const LOGO_SRC = "/images/the-cross/logo/logo-somente-cruz-crop-512.png";
-
-// GridDistortion só monta quando o footer está perto da viewport,
-// e só em dispositivos com hover real e sem reduced-motion.
-export function FooterDistortion() {
+// GridDistortion só monta quando o elemento está perto da viewport,
+// e só em dispositivos com hover real, WebGL e sem reduced-motion.
+// Fora disso, renderiza a imagem estática (fallback obrigatório).
+export function FooterDistortion({ src, alt = "", className = "", sizes = "300px" }) {
     const reduce = useReducedMotion();
     const ref = useRef(null);
     const [near, setNear] = useState(false);
@@ -56,14 +55,10 @@ export function FooterDistortion() {
     const canDistort = supported && !reduce && near;
 
     return (
-        <div
-            ref={ref}
-            className="relative h-36 w-36 @desktop:h-52 @desktop:w-52 shrink-0"
-            aria-hidden="true"
-        >
+        <div ref={ref} className={`relative ${className}`} aria-hidden="true">
             {canDistort ? (
                 <GridDistortion
-                    imageSrc={LOGO_SRC}
+                    imageSrc={src}
                     grid={12}
                     mouse={0.08}
                     strength={0.09}
@@ -72,10 +67,10 @@ export function FooterDistortion() {
                 />
             ) : (
                 <Image
-                    src={LOGO_SRC}
-                    alt=""
+                    src={src}
+                    alt={alt}
                     fill
-                    sizes="260px"
+                    sizes={sizes}
                     className="object-contain"
                 />
             )}

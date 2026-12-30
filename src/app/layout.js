@@ -2,7 +2,7 @@ import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { CursorBrush } from "@/components/fx/cursor-brush";
+import { HighlightCursor } from "@/components/fx/highlight-cursor";
 import { ScrollHoverFX } from "@/components/fx/scroll-hover";
 
 const inter = Inter({
@@ -44,7 +44,7 @@ export default function RootLayout({ children }) {
 
         <Footer />
 
-        <CursorBrush />
+        <HighlightCursor />
         <ScrollHoverFX />
       </body>
     </html>

@@ -1,5 +1,5 @@
 import { ContainerGrid } from "./container";
-import { FxCard, Reveal, RevealGroup, RevealItem, RevealLines } from "./ui/reveal";
+import { Reveal, RevealGroup, RevealItem, RevealLines } from "./ui/reveal";
 
 const services = [
     {
@@ -76,7 +76,7 @@ export function SectionServices() {
                             className={spanClass[index]}
                             preset="rise"
                         >
-                            <FxCard className="card-light fx-card fx-card--light rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-4 h-full">
+                            <article className="card-light fx-card fx-card--light rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-4 h-full">
                                 <span className="text-sm font-medium text-primary">
                                     ({service.index})
                                 </span>
@@ -86,7 +86,7 @@ export function SectionServices() {
                                 <p className="card-light__muted text-[15px] @desktop:text-base leading-[1.6]">
                                     {service.description}
                                 </p>
-                            </FxCard>
+                            </article>
                         </RevealItem>
                     ))}
                 </RevealGroup>

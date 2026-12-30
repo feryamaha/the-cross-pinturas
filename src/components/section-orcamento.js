@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { ContainerGrid } from "./container";
 import { Reveal, RevealLines } from "./ui/reveal";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
@@ -138,7 +137,7 @@ export function SectionOrcamento() {
 
                             {whatsappUrl ? (
                                 <>
-                                    <motion.a
+                                    <a
                                         href={canSubmit ? whatsappUrl : undefined}
                                         target="_blank"
                                         rel="noopener noreferrer"
@@ -146,16 +145,14 @@ export function SectionOrcamento() {
                                         onClick={(event) => {
                                             if (!canSubmit) event.preventDefault();
                                         }}
-                                        whileHover={canSubmit ? { scale: 1.02 } : undefined}
-                                        whileTap={canSubmit ? { scale: 0.98 } : undefined}
-                                        className={`block w-full text-center py-4 px-8 rounded-pill font-semibold transition-colors duration-200 ${
+                                        className={`block w-full text-center py-4 px-8 rounded-pill font-semibold transition-colors duration-[250ms] ${
                                             canSubmit
                                                 ? "bg-paper text-ink hover:bg-primary hover:text-white"
                                                 : "bg-paper/40 text-ink/50 cursor-not-allowed"
                                         }`}
                                     >
                                         Enviar pelo WhatsApp
-                                    </motion.a>
+                                    </a>
                                     {!canSubmit && (
                                         <p className="text-sm text-neutral-400 text-center">
                                             Preencha cidade/bairro e descrição ou

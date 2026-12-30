@@ -42,9 +42,6 @@ const heroItem = {
     },
 };
 
-const pillHover = reduced =>
-    reduced ? {} : { scale: 1.03, transition: { duration: 0.2 } };
-
 export function SectionHero() {
     const [activeIndex, setActiveIndex] = useState(0);
     const [reducedMotion, setReducedMotion] = useState(false);
@@ -153,22 +150,18 @@ export function SectionHero() {
                             variants={heroItem}
                             className="flex flex-col @tablet:flex-row @tablet:items-center gap-4"
                         >
-                            <motion.a
+                            <a
                                 href={primaryCta}
-                                whileHover={pillHover(reducedMotion)}
-                                whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-                                className="bg-paper text-ink py-3.5 px-7 rounded-pill font-semibold text-[15px] hover:bg-primary hover:text-white transition-colors duration-200 text-center"
+                                className="bg-paper text-ink py-3.5 px-7 rounded-pill font-semibold text-[15px] hover:bg-primary hover:text-white transition-colors duration-[250ms] text-center"
                             >
                                 Pedir orçamento
-                            </motion.a>
-                            <motion.a
+                            </a>
+                            <a
                                 href="#processo"
-                                whileHover={pillHover(reducedMotion)}
-                                whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-                                className="border border-white/40 py-3.5 px-7 rounded-pill font-semibold text-[15px] text-white hover:border-primary hover:text-primary transition-colors duration-200 text-center"
+                                className="border border-white/40 py-3.5 px-7 rounded-pill font-semibold text-[15px] text-white hover:border-primary hover:text-primary transition-colors duration-[250ms] text-center"
                             >
                                 Ver como trabalhamos
-                            </motion.a>
+                            </a>
                         </motion.div>
 
                         <motion.div

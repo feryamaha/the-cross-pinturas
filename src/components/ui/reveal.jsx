@@ -4,9 +4,6 @@ import {
     Children,
     cloneElement,
     isValidElement,
-    useEffect,
-    useRef,
-    useState,
 } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -187,41 +184,5 @@ export function RevealLines({ lines, className = "", as = "h2", delay = 0 }) {
     );
 }
 
-// Versão com blur para títulos: mesma máscara, com blur -> nitido.
-export function RevealTitle({ children, className = "", delay = 0 }) {
-    const reduce = usePrefersReducedMotion();
-    if (reduce) {
-        return <div className={className}>{children}</div>;
-    }
-    return (
-        <motion.div
-            className={className}
-            variants={withDelay(PRESETS.blur, delay)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT}
-        >
-            {children}
-        </motion.div>
-    );
-}
 
-// Hover editorial: levanta o card sutilmente (LiquidHover/linhas da Aydara).
-export function FxCard({ children, className = "", dark = false }) {
-    const reduce = usePrefersReducedMotion();
-    if (reduce) {
-        return <article className={className}>{children}</article>;
-    }
-    return (
-        <motion.article
-            className={className}
-            whileHover={{
-                y: -6,
-                transition: { duration: 0.25, ease: EASE },
-            }}
-            whileTap={{ scale: 0.99 }}
-        >
-            {children}
-        </motion.article>
-    );
-}
+
