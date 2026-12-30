@@ -1,4 +1,5 @@
 import { ContainerGrid } from "./container";
+import { Reveal, RevealLines } from "./ui/reveal";
 import {
     Accordion,
     AccordionContent,
@@ -57,18 +58,25 @@ export function SectionQuestions() {
             <ContainerGrid className="py-20 @desktop:py-28">
                 <div className="grid gap-12 @desktop:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] @desktop:gap-20">
                     <div className="@desktop:sticky @desktop:top-28 @desktop:self-start">
-                        <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-5">
-                            Dúvidas frequentes
-                        </p>
-                        <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[16ch] mb-6">
-                            Perguntas e respostas
-                        </h2>
-                        <p className="text-base @desktop:text-lg text-ink2 max-w-[46ch] leading-[1.6]">
-                            Não encontrou o que procurava? Fale com a gente pelo
-                            orçamento e tire suas dúvidas direto.
-                        </p>
+                        <Reveal preset="fade" delay={0.05}>
+                            <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-5">
+                                Dúvidas frequentes
+                            </p>
+                        </Reveal>
+                        <RevealLines
+                            as="h2"
+                            lines={["Perguntas", "e respostas"]}
+                            className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[16ch] mb-6"
+                        />
+                        <Reveal preset="blur" delay={0.25}>
+                            <p className="text-base @desktop:text-lg text-ink2 max-w-[46ch] leading-[1.6]">
+                                Não encontrou o que procurava? Fale com a gente pelo
+                                orçamento e tire suas dúvidas direto.
+                            </p>
+                        </Reveal>
                     </div>
 
+                    <Reveal preset="scale" delay={0.15}>
                     <Accordion
                         type="single"
                         collapsible
@@ -78,7 +86,7 @@ export function SectionQuestions() {
                             <AccordionItem
                                 key={index}
                                 value={`question-${index}`}
-                                className="rounded-card border border-line bg-white px-5 @desktop:px-7 has-[[data-state=open]]:bg-ink has-[[data-state=open]]:border-ink transition-colors duration-200"
+                                className="rounded-card border border-line bg-white px-5 @desktop:px-7 hover:border-ink/40 has-[[data-state=open]]:bg-ink has-[[data-state=open]]:border-ink has-[[data-state=open]]:hover:border-ink transition-[border-color,background-color] duration-200"
                             >
                                 <AccordionTrigger className="font-Poppins text-[17px] @desktop:text-lg font-semibold tracking-[-0.01em] text-ink hover:text-primary data-[state=open]:text-paper py-6">
                                     {question}
@@ -91,6 +99,7 @@ export function SectionQuestions() {
                             </AccordionItem>
                         ))}
                     </Accordion>
+                    </Reveal>
                 </div>
             </ContainerGrid>
         </section>

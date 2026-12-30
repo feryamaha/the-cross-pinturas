@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContainerGrid } from "./container";
+import { FooterDistortion } from "./fx/footer-distortion";
+import { RevealGroup, RevealItem } from "./ui/reveal";
 import { getWhatsAppUrl } from "@/lib/constants";
 
 const navLinks = [
@@ -44,27 +46,37 @@ export function Footer() {
                         <h3 className="font-Poppins font-semibold text-ink mb-5">
                             Navegação
                         </h3>
-                        <ul className="space-y-6">
+                        <RevealGroup
+                            as="ul"
+                            className="space-y-6"
+                            preset="rise"
+                            stagger={0.07}
+                        >
                             {navLinks.map((item) => (
-                                <li key={item.href}>
+                                <RevealItem key={item.href} as="li" preset="rise">
                                     <a
                                         className="text-ink2 hover:text-primary transition-colors"
                                         href={item.href}
                                     >
                                         {item.label}
                                     </a>
-                                </li>
+                                </RevealItem>
                             ))}
-                        </ul>
+                        </RevealGroup>
                     </nav>
 
                     <div className="@desktop:col-span-4">
                         <h3 className="font-Poppins font-semibold text-ink mb-5">
                             Serviços
                         </h3>
-                        <ul className="space-y-6">
+                        <RevealGroup
+                            as="ul"
+                            className="space-y-6"
+                            preset="rise"
+                            stagger={0.07}
+                        >
                             {services.map((item) => (
-                                <li key={item}>
+                                <RevealItem key={item} as="li" preset="rise">
                                     <a
                                         className="text-ink2 hover:text-primary transition-colors"
                                         href={getWhatsAppUrl(
@@ -75,18 +87,19 @@ export function Footer() {
                                     >
                                         {item}
                                     </a>
-                                </li>
+                                </RevealItem>
                             ))}
-                        </ul>
+                        </RevealGroup>
                     </div>
                 </div>
             </ContainerGrid>
 
             <div className="bg-black text-neutral-50">
-                <ContainerGrid className="py-10 @desktop:py-14 flex flex-col @desktop:flex-row items-start @desktop:items-end justify-between gap-6">
+                <ContainerGrid className="py-10 @desktop:py-14 flex flex-col @desktop:flex-row items-center @desktop:items-end justify-between gap-8">
                     <p className="font-Poppins font-semibold text-2xl @desktop:text-4xl tracking-[-0.03em] text-neutral-50 max-w-[24ch] leading-[1.1]">
                         A cruz é o pincel do Autor.
                     </p>
+                    <FooterDistortion />
                     <div className="text-sm text-neutral-400 space-y-1">
                         <p>Marília/SP e região</p>
                         <p>

@@ -1,4 +1,5 @@
 import { ContainerGrid } from "./container";
+import { FxCard, Reveal, RevealGroup, RevealItem, RevealLines } from "./ui/reveal";
 
 const services = [
     {
@@ -47,35 +48,48 @@ export function SectionServices() {
     return (
         <section id="servicos" className="bg-base scroll-mt-40">
             <ContainerGrid className="py-20 @desktop:py-28">
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-4">
-                    O que fazemos
-                </p>
-                <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[20ch] mb-6">
-                    Serviços de pintura e acabamento
-                </h2>
-                <p className="text-base @desktop:text-lg text-ink2 max-w-[60ch] leading-[1.55] mb-14 @desktop:mb-16">
-                    Da parede interna ao portão da rua: cada serviço passa pelo
-                    mesmo processo de preparo, demãos e revisão antes da entrega.
-                </p>
+                <Reveal preset="fade" delay={0.05}>
+                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-4">
+                        O que fazemos
+                    </p>
+                </Reveal>
+                <RevealLines
+                    as="h2"
+                    lines={["Serviços de pintura", "e acabamento"]}
+                    className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[20ch] mb-6"
+                />
+                <Reveal preset="blur" delay={0.25}>
+                    <p className="text-base @desktop:text-lg text-ink2 max-w-[60ch] leading-[1.55] mb-14 @desktop:mb-16">
+                        Da parede interna ao portão da rua: cada serviço passa pelo
+                        mesmo processo de preparo, demãos e revisão antes da entrega.
+                    </p>
+                </Reveal>
 
-                <div className="grid grid-cols-1 @tablet:grid-cols-2 @desktop:grid-cols-6 gap-4">
+                <RevealGroup
+                    className="grid grid-cols-1 @tablet:grid-cols-2 @desktop:grid-cols-6 gap-4"
+                    preset="rise"
+                    stagger={0.09}
+                >
                     {services.map((service, index) => (
-                        <article
+                        <RevealItem
                             key={service.index}
-                            className={`card-light rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-4 ${spanClass[index]}`}
+                            className={spanClass[index]}
+                            preset="rise"
                         >
-                            <span className="text-sm font-medium text-primary">
-                                ({service.index})
-                            </span>
-                            <h3 className="card-light__title font-Poppins text-xl @desktop:text-2xl font-semibold tracking-[-0.03em]">
-                                {service.title}
-                            </h3>
-                            <p className="card-light__muted text-[15px] @desktop:text-base leading-[1.6]">
-                                {service.description}
-                            </p>
-                        </article>
+                            <FxCard className="card-light fx-card fx-card--light rounded-card border border-line bg-white p-6 @desktop:p-8 flex flex-col gap-4 h-full">
+                                <span className="text-sm font-medium text-primary">
+                                    ({service.index})
+                                </span>
+                                <h3 className="card-light__title font-Poppins text-xl @desktop:text-2xl font-semibold tracking-[-0.03em]">
+                                    {service.title}
+                                </h3>
+                                <p className="card-light__muted text-[15px] @desktop:text-base leading-[1.6]">
+                                    {service.description}
+                                </p>
+                            </FxCard>
+                        </RevealItem>
                     ))}
-                </div>
+                </RevealGroup>
             </ContainerGrid>
         </section>
     );

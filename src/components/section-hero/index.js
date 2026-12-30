@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Keyboard } from "swiper/modules";
+import { motion } from "framer-motion";
 import "swiper/css";
 import { ContainerGrid } from "../container";
 
@@ -23,6 +24,26 @@ const slides = [
 ];
 
 const primaryCta = "#orcamento";
+
+const EASE = [0.16, 1, 0.3, 1];
+
+const heroContainer = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
+};
+
+const heroItem = {
+    hidden: { opacity: 0, y: 48, filter: "blur(10px)" },
+    visible: {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        transition: { duration: 0.9, ease: EASE },
+    },
+};
+
+const pillHover = reduced =>
+    reduced ? {} : { scale: 1.03, transition: { duration: 0.2 } };
 
 export function SectionHero() {
     const [activeIndex, setActiveIndex] = useState(0);
@@ -97,36 +118,63 @@ export function SectionHero() {
                 </Swiper>
 
                 <ContainerGrid className="relative z-10 w-full pb-10 @desktop:pb-14 pt-28">
-                    <div className="max-w-[920px]">
-                        <p className="text-[11px] @desktop:text-xs font-medium uppercase tracking-[0.16em] text-neutral-300 mb-6">
+                    <motion.div
+                        className="max-w-[920px]"
+                        variants={reducedMotion ? undefined : heroContainer}
+                        initial={reducedMotion ? false : "hidden"}
+                        animate="visible"
+                    >
+                        <motion.p
+                            variants={heroItem}
+                            className="text-[11px] @desktop:text-xs font-medium uppercase tracking-[0.16em] text-neutral-300 mb-6"
+                        >
                             THE CROSS · Pinturas e Acabamentos · Marília/SP
-                        </p>
-                        <h1 className="font-Poppins font-semibold text-white text-[clamp(2.15rem,4.85vw,4.85rem)] leading-[1.02] tracking-[-0.04em] mb-6">
+                        </motion.p>
+                        <motion.h1
+                            variants={heroItem}
+                            className="font-Poppins font-semibold text-white text-[clamp(2.15rem,4.85vw,4.85rem)] leading-[1.02] tracking-[-0.04em] mb-6"
+                        >
                             O maior pintor do mundo está pintando a sua casa.
-                        </h1>
-                        <p className="text-sm italic text-neutral-300 mb-4">
+                        </motion.h1>
+                        <motion.p
+                            variants={heroItem}
+                            className="text-sm italic text-neutral-300 mb-4"
+                        >
                             “A cruz é o pincel do Autor.”
-                        </p>
-                        <p className="text-base @desktop:text-lg text-neutral-50/75 max-w-[58ch] leading-[1.55] mb-9">
+                        </motion.p>
+                        <motion.p
+                            variants={heroItem}
+                            className="text-base @desktop:text-lg text-neutral-50/75 max-w-[58ch] leading-[1.55] mb-9"
+                        >
                             Pintura residencial e comercial em Marília e região,
                             com preparo, acabamento fino e entrega registrada.
-                        </p>
-                        <div className="flex flex-col @tablet:flex-row @tablet:items-center gap-4">
-                            <a
+                        </motion.p>
+                        <motion.div
+                            variants={heroItem}
+                            className="flex flex-col @tablet:flex-row @tablet:items-center gap-4"
+                        >
+                            <motion.a
                                 href={primaryCta}
+                                whileHover={pillHover(reducedMotion)}
+                                whileTap={reducedMotion ? undefined : { scale: 0.97 }}
                                 className="bg-paper text-ink py-3.5 px-7 rounded-pill font-semibold text-[15px] hover:bg-primary hover:text-white transition-colors duration-200 text-center"
                             >
                                 Pedir orçamento
-                            </a>
-                            <a
+                            </motion.a>
+                            <motion.a
                                 href="#processo"
+                                whileHover={pillHover(reducedMotion)}
+                                whileTap={reducedMotion ? undefined : { scale: 0.97 }}
                                 className="border border-white/40 py-3.5 px-7 rounded-pill font-semibold text-[15px] text-white hover:border-primary hover:text-primary transition-colors duration-200 text-center"
                             >
                                 Ver como trabalhamos
-                            </a>
-                        </div>
+                            </motion.a>
+                        </motion.div>
 
-                        <div className="mt-10 flex items-center gap-4">
+                        <motion.div
+                            variants={heroItem}
+                            className="mt-10 flex items-center gap-4"
+                        >
                             {slides.map((slide, index) => (
                                 <button
                                     key={slide.src}
@@ -144,8 +192,8 @@ export function SectionHero() {
                             <span className="text-[11px] uppercase tracking-[0.12em] text-white/45">
                                 Imagens ilustrativas
                             </span>
-                        </div>
-                    </div>
+                        </motion.div>
+                    </motion.div>
                 </ContainerGrid>
             </div>
         </section>

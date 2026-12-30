@@ -7,6 +7,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Keyboard } from "swiper/modules";
 import "swiper/css";
 import { ContainerGrid } from "./container";
+import { Reveal, RevealLines } from "./ui/reveal";
 
 // TODO(Fernando): substituir os depoimentos abaixo por depoimentos reais de
 // clientes. Para adicionar novos casos, basta incluir novos itens no array.
@@ -52,17 +53,24 @@ export function SectionProof() {
     return (
         <section id="trabalhos" className="bg-base scroll-mt-40">
             <ContainerGrid className="py-20 @desktop:py-28">
-                <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-4">
-                    Trabalho real
-                </p>
-                <h2 className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[22ch] mb-6">
-                    Antes e depois de trabalhos reais
-                </h2>
-                <p className="text-base @desktop:text-lg text-ink2 max-w-[60ch] leading-[1.55] mb-12 @desktop:mb-16">
-                    Preparo, proteção e acabamento fino em cada entrega. Arraste
-                    ou use as setas para ver os casos.
-                </p>
+                <Reveal preset="fade" delay={0.05}>
+                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink2 mb-4">
+                        Trabalho real
+                    </p>
+                </Reveal>
+                <RevealLines
+                    as="h2"
+                    lines={["Antes e depois de", "trabalhos reais"]}
+                    className="font-Poppins font-semibold text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.05] tracking-[-0.04em] text-ink max-w-[22ch] mb-6"
+                />
+                <Reveal preset="blur" delay={0.25}>
+                    <p className="text-base @desktop:text-lg text-ink2 max-w-[60ch] leading-[1.55] mb-12 @desktop:mb-16">
+                        Preparo, proteção e acabamento fino em cada entrega. Arraste
+                        ou use as setas para ver os casos.
+                    </p>
+                </Reveal>
 
+                <Reveal preset="scale" delay={0.1}>
                 <div className="relative">
                     <Swiper
                         modules={[Keyboard]}
@@ -139,6 +147,7 @@ export function SectionProof() {
                         <ChevronRight size={20} aria-hidden="true" />
                     </button>
                 </div>
+                </Reveal>
 
                 <div className="mt-6 flex items-center gap-3">
                     <span className="text-xs font-medium uppercase tracking-[0.12em] text-ink2">

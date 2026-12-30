@@ -69,6 +69,71 @@
   color: #DADEE7;
 }
 
+/* ---------- Efeitos visuais (EFEITOS_AYDARA_PROMPT) ---------- */
+
+/* Cursor customizado: esconde o nativo, exceto campos de texto.
+   O pincel em canvas continua visível em todo lugar. */
+html.fx-custom-cursor,
+html.fx-custom-cursor * {
+  cursor: none !important;
+}
+html.fx-custom-cursor input,
+html.fx-custom-cursor textarea,
+html.fx-custom-cursor select,
+html.fx-custom-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+/* Cards editoriais: hover real e hover simulado no scroll touch
+   compartilham o mesmo estado visual. */
+.fx-card {
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.fx-card--light:hover,
+.fx-card--light[data-scroll-hover="on"] {
+  border-color: rgba(20, 25, 38, 0.35);
+  box-shadow: 0 18px 40px -22px rgba(20, 25, 38, 0.35);
+}
+
+.fx-card--dark:hover,
+.fx-card--dark[data-scroll-hover="on"] {
+  border-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Sublinhado animado dos links do header */
+.fx-nav-link {
+  position: relative;
+}
+.fx-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  background: #D7263D;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fx-nav-link:hover::after,
+.fx-nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Vidro do header ao rolar: já há backdrop-blur; reforço sutil de sombra */
+.fx-header-scrolled {
+  box-shadow: 0 1px 0 rgba(20, 25, 38, 0.06),
+    0 12px 32px -24px rgba(20, 25, 38, 0.25);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ContainerGrid } from "./container";
 
 const itemsNav = [
@@ -19,6 +20,7 @@ const ctaHref = "#orcamento";
 export function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const reduceMotion = useReducedMotion();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 24);
@@ -40,7 +42,9 @@ export function Header() {
         <>
             <header
                 className={`sticky top-0 z-[70] backdrop-blur-[10px] transition-[background-color] duration-300 ${
-                    scrolled ? "bg-base/[0.92]" : "bg-base/85"
+                    scrolled
+                        ? "bg-base/[0.92] fx-header-scrolled"
+                        : "bg-base/85"
                 }`}
             >
                 <ContainerGrid
@@ -79,7 +83,7 @@ export function Header() {
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                className="text-sm font-medium tracking-[-0.01em] text-ink2 no-underline transition-colors duration-200 hover:text-primary"
+                                className="fx-nav-link text-sm font-medium tracking-[-0.01em] text-ink2 no-underline transition-colors duration-200 hover:text-primary"
                             >
                                 {item.label}
                             </Link>
@@ -87,12 +91,18 @@ export function Header() {
                     </nav>
 
                     <div className="flex items-center gap-4">
-                        <Link
-                            href={ctaHref}
-                            className="hidden @laptop:block whitespace-nowrap rounded-pill bg-ink px-6 py-3 text-sm font-semibold text-paper no-underline transition-colors duration-200 hover:bg-primary"
+                        <motion.div
+                            whileHover={reduceMotion ? undefined : { scale: 1.04 }}
+                            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                            className="hidden @laptop:block"
                         >
-                            Pedir orçamento
-                        </Link>
+                            <Link
+                                href={ctaHref}
+                                className="whitespace-nowrap rounded-pill bg-ink px-6 py-3 text-sm font-semibold text-paper no-underline transition-colors duration-200 hover:bg-primary"
+                            >
+                                Pedir orçamento
+                            </Link>
+                        </motion.div>
                         <button
                             type="button"
                             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
@@ -141,13 +151,18 @@ export function Header() {
                                     {item.label}
                                 </Link>
                             ))}
-                            <Link
-                                href={ctaHref}
-                                onClick={() => setMenuOpen(false)}
-                                className="mt-8 bg-primary py-4 px-8 rounded-pill font-semibold text-center text-white"
+                            <motion.div
+                                whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                                className="mt-8"
                             >
-                                Pedir orçamento
-                            </Link>
+                                <Link
+                                    href={ctaHref}
+                                    onClick={() => setMenuOpen(false)}
+                                    className="block bg-primary py-4 px-8 rounded-pill font-semibold text-center text-white"
+                                >
+                                    Pedir orçamento
+                                </Link>
+                            </motion.div>
                         </nav>
                     </ContainerGrid>
                 </div>

@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { ContainerGrid } from "./container";
+import { Reveal, RevealLines } from "./ui/reveal";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 
 const serviceOptions = [
@@ -47,21 +49,26 @@ export function SectionOrcamento() {
     return (
         <section id="orcamento" className="bg-base scroll-mt-40">
             <ContainerGrid className="py-20 @desktop:py-28">
+                <Reveal preset="scale" delay={0.1}>
                 <div className="rounded-card bg-ink text-paper p-6 @tablet:p-10 @desktop:p-16">
                     <div className="grid gap-12 @desktop:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @desktop:gap-20">
                         <div>
                             <p className="text-xs font-medium uppercase tracking-[0.12em] text-neutral-400 mb-5">
                                 Orçamento sem compromisso
                             </p>
-                            <h2 className="font-Poppins font-semibold text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] tracking-[-0.04em] text-paper max-w-[16ch] mb-6">
-                                Conte o que você precisa
-                            </h2>
+                            <RevealLines
+                                as="h2"
+                                lines={["Conte o que", "você precisa"]}
+                                className="font-Poppins font-semibold text-[clamp(2rem,4vw,3.4rem)] leading-[1.05] tracking-[-0.04em] text-paper max-w-[16ch] mb-6"
+                            />
+                            <Reveal preset="blur" delay={0.2}>
                             <p className="text-base @desktop:text-lg text-neutral-300 max-w-[46ch] leading-[1.6]">
                                 Envie fotos do ambiente pelo WhatsApp ou preencha
                                 o formulário. Respondemos com uma estimativa
                                 inicial e, se precisar, agendamos a visita
                                 técnica.
                             </p>
+                            </Reveal>
                         </div>
 
                         <form
@@ -131,7 +138,7 @@ export function SectionOrcamento() {
 
                             {whatsappUrl ? (
                                 <>
-                                    <a
+                                    <motion.a
                                         href={canSubmit ? whatsappUrl : undefined}
                                         target="_blank"
                                         rel="noopener noreferrer"
@@ -139,6 +146,8 @@ export function SectionOrcamento() {
                                         onClick={(event) => {
                                             if (!canSubmit) event.preventDefault();
                                         }}
+                                        whileHover={canSubmit ? { scale: 1.02 } : undefined}
+                                        whileTap={canSubmit ? { scale: 0.98 } : undefined}
                                         className={`block w-full text-center py-4 px-8 rounded-pill font-semibold transition-colors duration-200 ${
                                             canSubmit
                                                 ? "bg-paper text-ink hover:bg-primary hover:text-white"
@@ -146,7 +155,7 @@ export function SectionOrcamento() {
                                         }`}
                                     >
                                         Enviar pelo WhatsApp
-                                    </a>
+                                    </motion.a>
                                     {!canSubmit && (
                                         <p className="text-sm text-neutral-400 text-center">
                                             Preencha cidade/bairro e descrição ou
@@ -173,6 +182,7 @@ export function SectionOrcamento() {
                         </form>
                     </div>
                 </div>
+                </Reveal>
             </ContainerGrid>
         </section>
     );

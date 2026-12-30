@@ -3,18 +3,36 @@
 import * as React from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
+
+const MotionItem = motion.create(AccordionPrimitive.Item);
 
 function Accordion({ ...props }) {
   return <AccordionPrimitive.Root data-slot="accordion" {...props} />;
 }
 
 function AccordionItem({ className, ...props }) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    return (
+      <AccordionPrimitive.Item
+        data-slot="accordion-item"
+        className={cn(className)}
+        {...props}
+      />
+    );
+  }
   return (
-    <AccordionPrimitive.Item
+    <MotionItem
       data-slot="accordion-item"
       className={cn(className)}
+      style={{ boxShadow: "0 0 0 rgba(20,25,38,0)" }}
+      whileHover={{
+        boxShadow: "0 14px 34px -18px rgba(20,25,38,0.28)",
+        transition: { duration: 0.25 },
+      }}
       {...props}
     />
   );
@@ -33,7 +51,7 @@ function AccordionTrigger({ className, children, ...props }) {
       >
         {children}
         <ChevronDownIcon
-          className="h-6 w-6 shrink-0 translate-y-0.5 transition-transform duration-200 hover:translate-y-2 text-primary"
+          className="h-6 w-6 shrink-0 translate-y-0.5 transition-transform duration-300 hover:translate-y-2 text-primary"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
