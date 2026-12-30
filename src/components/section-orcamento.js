@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ContainerGrid } from "./container";
-import { SplashOnHover } from "./fx/splash-on-hover";
 import { useMagnetic } from "./fx/use-magnetic";
 import { Reveal, RevealLines } from "./ui/reveal";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
@@ -52,8 +51,7 @@ export function SectionOrcamento() {
         <section id="orcamento" className="bg-base scroll-mt-40">
             <ContainerGrid className="py-20 @desktop:py-28">
                 <Reveal preset="scale" delay={0.1}>
-                <SplashOnHover className="rounded-card bg-ink text-paper overflow-hidden">
-                <div className="p-6 @tablet:p-10 @desktop:p-16">
+                <div className="rounded-card bg-ink text-paper p-6 @tablet:p-10 @desktop:p-16 overflow-hidden">
                     <div className="grid gap-12 @desktop:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] @desktop:gap-20">
                         <div>
                             <p className="text-xs font-medium uppercase tracking-[0.12em] text-neutral-400 mb-5">
@@ -189,7 +187,6 @@ export function SectionOrcamento() {
                         </form>
                     </div>
                 </div>
-                </SplashOnHover>
                 </Reveal>
             </ContainerGrid>
         </section>
