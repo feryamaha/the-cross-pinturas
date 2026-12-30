@@ -52,11 +52,7 @@ export function Footer() {
                                 <RevealItem key={item} as="li" preset="rise">
                                     <a
                                         className="text-ink2 hover:text-primary transition-colors"
-                                        href={getWhatsAppUrl(
-                                            `Olá! Vim pelo site da THE CROSS e quero um orçamento de ${item}.`
-                                        ) ?? "#orcamento"}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
+                                        href="#servicos"
                                     >
                                         {item}
                                     </a>

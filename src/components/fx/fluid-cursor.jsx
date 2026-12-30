@@ -29,16 +29,16 @@ export function FluidCursor() {
         const preset = PRESETS.ink;
         const config = {
             ...defaultConfig,
-            inkColor: preset.inkColor.slice(),
+            // Calibração THE CROSS: rastro somente vermelho da marca,
+            // fino e de dissipação rápida (sem blend difference, que
+            // gerava manchas brancas/pretas e cores fora da paleta).
+            inkColor: [0.843, 0.149, 0.239], // #D7263D
             CURL: preset.CURL,
-            DYE_DISSIPATION: preset.DYE_DISSIPATION,
-            SPLAT_RADIUS: preset.SPLAT_RADIUS,
-            threshold: preset.threshold,
-            softness: preset.softness,
-            // Calibração THE CROSS: dissipação mais rápida que o preset Ink
-            // original (0.97) para o rastro sumir mais depressa.
-            DYE_DISSIPATION: 0.94,
-            VELOCITY_DISSIPATION: 0.96,
+            SPLAT_RADIUS: 0.00018,
+            threshold: 0.16,
+            softness: 0.02,
+            DYE_DISSIPATION: 0.92,
+            VELOCITY_DISSIPATION: 0.95,
         };
 
         let fluid = null;
@@ -73,7 +73,7 @@ export function FluidCursor() {
             ref={canvasRef}
             aria-hidden="true"
             className="pointer-events-none fixed inset-0 z-[90] h-full w-full"
-            style={{ mixBlendMode: "difference" }}
+            style={{ mixBlendMode: "normal", opacity: 0.6 }}
         />
     );
 }
