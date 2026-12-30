@@ -3,7 +3,6 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { HighlightCursor } from "@/components/fx/highlight-cursor";
-import { FluidCursor } from "@/components/fx/fluid-cursor";
 import { ScrollHoverFX } from "@/components/fx/scroll-hover";
 
 const inter = Inter({
@@ -46,7 +45,6 @@ export default function RootLayout({ children }) {
         <Footer />
 
         <HighlightCursor />
-        <FluidCursor />
         <ScrollHoverFX />
       </body>
     </html>
