@@ -23,8 +23,8 @@ export function Footer() {
     return (
         <footer className="bg-surface">
             <ContainerGrid className="py-16 @desktop:py-20">
-                <div className="grid grid-cols-1 @desktop:grid-cols-12 gap-12 @desktop:gap-8">
-                    <div className="@desktop:col-span-5">
+                <div className="grid grid-cols-2 @desktop:grid-cols-12 gap-x-8 gap-y-12 @desktop:gap-8">
+                    <div className="col-span-2 @desktop:col-span-5 flex justify-center @desktop:justify-start">
                         <Link
                             href="#topo"
                             className="inline-flex items-center gap-4"
@@ -39,6 +39,7 @@ export function Footer() {
                     </div>
 
                     <nav className="@desktop:col-span-3" aria-label="Navegação do rodapé">
+                        {/* mobile: ocupa 1 das 2 colunas, ao lado de Serviços */}
                         <h3 className="font-Poppins font-semibold text-ink mb-5">
                             Navegação
                         </h3>
