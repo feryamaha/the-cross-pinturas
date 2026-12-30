@@ -23,8 +23,8 @@ export function Footer() {
     return (
         <footer className="bg-surface">
             <ContainerGrid className="py-16 @desktop:py-20">
-                <div className="grid grid-cols-2 @desktop:grid-cols-12 gap-x-8 gap-y-12 @desktop:gap-8">
-                    <div className="col-span-2 @desktop:col-span-5 flex justify-center @desktop:justify-start">
+                <div className="grid grid-cols-3 @desktop:grid-cols-12 gap-x-6 gap-y-10 @desktop:gap-8">
+                    <div className="col-span-1 @desktop:col-span-5 order-3 @desktop:order-none flex justify-end @desktop:justify-start items-center">
                         <Link
                             href="#topo"
                             className="inline-flex items-center gap-4"
@@ -32,13 +32,13 @@ export function Footer() {
                         >
                             <FooterDistortion
                                 src="/images/the-cross/logo-the-cross.png"
-                                className="h-60 w-60 @desktop:h-80 @desktop:w-80"
+                                className="h-28 w-28 @desktop:h-80 @desktop:w-80"
                                 sizes="320px"
                             />
                         </Link>
                     </div>
 
-                    <div className="@desktop:col-span-4">
+                    <div className="col-span-1 @desktop:col-span-4 order-1 @desktop:order-none">
                         <h3 className="font-Poppins font-semibold text-ink mb-5">
                             Serviços
                         </h3>
@@ -65,7 +65,7 @@ export function Footer() {
                         </RevealGroup>
                     </div>
 
-                    <nav className="@desktop:col-span-3" aria-label="Navegação do rodapé">
+                    <nav className="col-span-1 @desktop:col-span-3 order-2 @desktop:order-none" aria-label="Navegação do rodapé">
                         <h3 className="font-Poppins font-semibold text-ink mb-5">
                             Navegação
                         </h3>
